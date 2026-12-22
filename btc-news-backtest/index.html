@@ -10,7 +10,7 @@ html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--ink);font:500 clamp(14px,1.05vw,22px)/1.35 "Barlow Semi Condensed",Arial Narrow,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
 b,h1,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700}
 #floor{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
-b,h1,q,.big,#stamp{font-optical-sizing:none;font-variation-settings:"opsz" 6}
+b,h1,q,.big,#stamp{font-optical-sizing:none;font-variation-settings:"opsz" 6!important}
 #move,#duel .big{font-family:"Barlow Semi Condensed",Arial Narrow,sans-serif;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="floor">
@@ -106,15 +106,15 @@ function rebuild(){eq=[[POT,POT]];cash=free=POT;burn=wins=0;for(let j=0;j<k;j++)
 function stats(){$('cash').textContent=gbp(cash);$('free').textContent=gbp(free);$('burn').textContent=gbp(burn);
   const n=eq.length-1;$('wins').textContent=n?Math.round(100*wins/n)+'% of '+n.toLocaleString('en-GB'):'0%';people()}
 // each person's real average per trade, up to the date on screen
-const p3=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%',gain=(x,z)=>x[1]*x[4][z.before+z.hold]/1e3;
+const p3=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%',gain=(x,z)=>x[1]*x[4][z.before+z.hold]/1e3-FEES[fi]/100,feeTx=()=>FEES[fi]?`after ${(FEES[fi]/100).toFixed(2)}% fees`:'fees switched off';
 function people(){const now=T[k]?.[0]??'';ST.forEach((z,i)=>{const c=$('d'+i).children;if(!z.T)return;
   const n=i===act?eq.length-1:z.T.findIndex(x=>x[0]>now),L=z.T.slice(0,n<0?z.T.length:n),av=f=>{const q=L.filter(f);return q.length?p3(q.reduce((m,x)=>m+gain(x,z),0)/q.length):'none yet'},all=av(()=>1);
-  c[2].textContent=all;c[2].style.color=all[0]==='−'?'var(--red)':'';c[3].textContent=`average of ${L.length.toLocaleString('en-GB')} trades, before fees`;c[4].textContent=`Buys ${av(x=>x[1]>0)}, sells ${av(x=>x[1]<0)}`})}
+  c[2].textContent=all;c[2].style.color=all[0]==='−'?'var(--red)':'';c[3].textContent=`average of ${L.length.toLocaleString('en-GB')} trades, ${feeTx()}`;c[4].textContent=`Buys ${av(x=>x[1]>0)}, sells ${av(x=>x[1]<0)}`})}
 function cards(){$('duel').replaceChildren(...ST.map((z,i)=>{const e=document.createElement('article');e.id='d'+i;e.classList.toggle('on',i===act);
   [['name',z.by],['who',z.T?z.name:'No results in the repo yet'],['big',''],['',''],['','']].forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;e.append(d)});
   if(z.T&&ST.filter(q=>q.T).length>1){e.tabIndex=0;e.setAttribute('role','button');e.style.cursor='pointer';e.onclick=()=>use(i);e.onkeydown=v=>{if(v.key==='Enter')use(i)}}return e}))}
 function use(i){act=i;const z=ST[i];T=z.T;B=z.before;HOLD=z.hold;k=Math.max(0,Math.min(load('ilc-k-'+z.file,0),T.length-1))|0;done=false;$('sub').textContent=`${z.name}, by ${z.by}. Replaying a real backtest, no real money.`;cards();rebuild();tape();open()}
-function tape(){const a=[];for(let j=Math.max(0,k-14);j<k;j++){const g=T[j][1]*T[j][4][B+HOLD]/1e3;a.push([T[j][0].slice(5,10)+' '+(T[j][1]>0?'BUY ':'SELL ')+pc(g),g<0])}
+function tape(){const a=[];for(let j=Math.max(0,k-14);j<k;j++){const g=gain(T[j],ST[act]);a.push([T[j][0].slice(5,10)+' '+(T[j][1]>0?'BUY ':'SELL ')+pc(g),g<0])}
   a.push([gbp(cash)+' left. The champagne can wait.',0],[gbp(burn)+' in fees. The exchange sends its regards.',0]);
   $('roll').replaceChildren(...[...a,...a].map(([s,d])=>{const e=document.createElement('span');e.textContent=s;if(d)e.className='dn';return e}))}
 // ---- canvases
@@ -135,7 +135,7 @@ function drawEq(){const c=$('eq'),[x,w,h]=fit(c),n=eq.length,fs=Math.max(13,Math
   for(let z=0;z<=top;z+=sp){x.strokeStyle='#2b5a47';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(z));x.lineTo(l+pw,Y(z));x.stroke();x.fillStyle='#d5dcc6';x.textAlign='right';x.fillText(gbp(z),l-7,Math.max(fs*.8,Y(z)+fs*.35))}
   const day=j=>new Date(T[Math.min(j,T.length-1)][0].slice(0,10)+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),tk=n<4?[0]:w<420?[0,n-1]:[0,(n-1)/2|0,n-1];
   tk.forEach((i,j)=>{x.textAlign=j===0?'left':i===n-1?'right':'center';x.fillStyle='#d5dcc6';x.fillText(day(i?i-1:0),X(i),h-fs*.3)});x.textAlign='left';
-  for(const[j,col,t]of[[0,'#a9bda9','No fees'],[1,'#e9cd8d','Fees']]){x.strokeStyle=col;x.lineWidth=j?3:1.8;x.beginPath();for(let i=0;i<n;i+=st)x[i?'lineTo':'moveTo'](X(i),Y(eq[i][j]));x.lineTo(X(n-1),Y(eq[n-1][j]));x.stroke();x.fillStyle=col;let y=Y(eq[n-1][j]);const o=Y(eq[n-1][1-j]);if(Math.abs(y-o)<fs*1.1)y=(y+o)/2+(j?.58:-.58)*fs;x.fillText(t,(n>1?X(n-1):l)+7,Math.max(fs,y+fs*.35))}}
+  for(const[j,col,t]of[[0,'#a9bda9','No fees'],[1,'#e9cd8d','Fees']]){x.strokeStyle=col;x.lineWidth=j?3:1.8;x.beginPath();for(let i=0;i<n;i+=st)x[i?'lineTo':'moveTo'](X(i),Y(eq[i][j]));x.lineTo(X(n-1),Y(eq[n-1][j]));x.stroke();x.fillStyle=col;let y=Y(eq[n-1][j]);const o=Y(eq[n-1][1-j]);if(Math.abs(y-o)<fs*1.1)y=Math.max((y+o)/2,fs*1.3)+(j?.58:-.58)*fs;x.fillText(t,(n>1?X(n-1):l)+7,Math.max(fs,y+fs*.35))}}
 function frame(q,time){R.clearRect(0,0,W,H);for(const l of lamps){const a=.35+.35*Math.sin(time/900+l[4]*7);R.fillStyle=`rgba(255,226,160,${a})`;R.fillRect(l[0],l[1],l[2],l[3])}
   const d=T[k];if(!d)return;const P=d[4],n=P.length,end=Math.max(1,Math.min(q,B+HOLD)),i0=Math.floor(end),v=i0>=n-1?P[n-1]:P[i0]+(P[i0+1]-P[i0])*(end-i0);
   let lo=1e9,hi=-1e9;for(let i=0;i<=B+HOLD;i++){lo=Math.min(lo,P[i]);hi=Math.max(hi,P[i])}const pad=Math.max((hi-lo)*.1,20);lo-=pad;hi+=pad;
@@ -146,7 +146,7 @@ function frame(q,time){R.clearRect(0,0,W,H);for(const l of lamps){const a=.35+.3
   const t0=Date.parse(d[0].replace(' ','T')+'Z')+6e4,gap=W<700?30:15;
   for(let i=B%gap;i<=B+HOLD;i+=gap){R.lineWidth=1.5;R.strokeStyle='#f6ead0aa';R.beginPath();R.moveTo(X(i),bot);R.lineTo(X(i),bot+7);R.stroke();lab(R,new Date(t0+(i-B)*6e4).toISOString().slice(11,16),X(i),bot+fs*1.45,'center')}
   if(W>=700)lab(R,'Bitcoin price in dollars, minute by minute (UTC)',L,bot+fs*2.8,'left');
-  const g=d[1]*v,live=q>=B,col=live?(g>=0?'#e9cd8d':'#ff5a43'):'#f6ead0';
+  const g=d[1]*v-FEES[fi]*10,live=q>=B,col=live?(g>=0?'#e9cd8d':'#ff5a43'):'#f6ead0';
   const trace=()=>{R.beginPath();R.moveTo(X(0),Y(P[0]));for(let i=1;i<=i0;i++)R.lineTo(X(i),Y(P[i]));R.lineTo(X(end),Y(v))};
   trace();R.lineTo(X(end),bot);R.lineTo(X(0),bot);const gr=R.createLinearGradient(0,top,0,bot);gr.addColorStop(0,col+'44');gr.addColorStop(1,col+'00');R.fillStyle=gr;R.fill();
   R.lineJoin='round';for(const[lw,a]of[[16,'1c'],[8,'38'],[3.5,'ff']]){trace();R.strokeStyle=col+a;R.lineWidth=lw;R.stroke()}
@@ -166,9 +166,9 @@ function step(now){requestAnimationFrame(step);const dt=Math.min(now-last,100)/1
   if(s===60){for(let j=0;j<4;j++){settle(k);k++;if(k>=T.length){k=0;rebuild()}}save('ilc-k-'+ST[act].file,k);open();pop(false);popped=true;frame(B+HOLD,now);stats();if(now%5<1.2)drawEq();return}
   t+=dt*s;const d=T[k],E=2.4+lag,q=t<2.4?(B-1)*t/2.4:t<E?B-1+.98*(t-2.4)/lag:Math.min(B+HOLD,B+HOLD*(t-E)/4.5);
   if(t>=2.4&&!popped){popped=true;pop(true)}
-  if(t>=E&&!stamped){stamped=true;const e=$('stamp');e.textContent=d[1]>0?'BUY':'SELL';e.style.color=d[1]>0?'var(--gold)':'var(--red)';e.className='on';$('moveNote').textContent=`In the trade, ${HOLD} minute hold`;beep(d[1]>0?520:260,.25,.08)}
+  if(t>=E&&!stamped){stamped=true;const e=$('stamp');e.textContent=d[1]>0?'BUY':'SELL';e.style.color=d[1]>0?'var(--gold)':'var(--red)';e.className='on';$('moveNote').textContent=`Profit or loss, ${feeTx()}`;beep(d[1]>0?520:260,.25,.08)}
   frame(q,now);
-  if(t>=E+4.5&&!done){done=true;const g=settle(k),f=FEES[fi]/100;$('moveNote').textContent='Closed. '+(g>f?'Profit, even after fees':g>0?'Right call, but the fees ate it':'Wrong way. Next!');stats();drawEq();tape();
+  if(t>=E+4.5&&!done){done=true;const g=settle(k)-FEES[fi]/100;$('moveNote').textContent='Closed. '+(g>0?`Profit ${feeTx()}`:g>-FEES[fi]/100?'Right call, but the fees ate it':'Wrong way. Next!');stats();drawEq();tape();
     if(g>.35){bell();if(!rm)for(let i=0;i<90;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,s:.03+Math.random()*.06,c:i%3?'#e9cd8d':'#8fc7a2'})}
     else if(g<-.35){beep(90,.6,.12,'sawtooth');$('stage').classList.remove('hit');void $('stage').offsetWidth;$('stage').classList.add('hit')}}
   if(t>=E+(d[6]?7.5:6.2))next()}
@@ -177,7 +177,7 @@ function size(){[R,W,H]=fit($('run'));city();if(eq)drawEq()}
 $('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'};
 $('brk').onclick=()=>{let j=k+1;while(j<T.length&&!T[j][6])j++;if(j>=T.length)j=T.findIndex(x=>x[6]);k=Math.max(0,j);save('ilc-k-'+ST[act].file,k);rebuild();tape();open()};
 $('speed').onclick=e=>{si=(si+1)%4;e.target.textContent=si===3?'Speed max':`Speed ${SPD[si]}×`};
-$('fee').onclick=e=>{fi=(fi+1)%3;e.target.textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';const d=done;if(d)k++;rebuild();if(d)k--;tape()};
+$('fee').onclick=e=>{fi=(fi+1)%3;e.target.textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';const d=done;if(d)k++;rebuild();if(d)k--;tape();if(stamped&&!done)$('moveNote').textContent=`Profit or loss, ${feeTx()}`};
 $('sound').onclick=e=>{snd=!snd;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{snd=false}e.target.textContent=snd?'Sound on':'Sound off';if(snd)bell()};
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 let idle;const wake=()=>{$('ctl').classList.remove('idle');document.body.style.cursor='';clearTimeout(idle);idle=setTimeout(()=>{$('ctl').classList.add('idle');document.body.style.cursor='none'},6000)};['pointermove','pointerdown','keydown'].forEach(x=>addEventListener(x,wake));wake();
