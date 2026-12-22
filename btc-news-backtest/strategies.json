@@ -1,4 +1,5 @@
 [
- {"by": "thiazzi1", "name": "Bitcoin news, hold 15 min", "file": "trades.json", "before": 45, "hold": 15},
- {"by": "Joe", "name": null, "file": null}
+ {"by": "thiazzi1", "name": "News headlines, hold 15 minutes", "dir": "data/thiazzi1", "before": 45, "hold": 15, "start": "2024-01-01", "end": "2025-12-01",
+  "coins": [["BTC","Bitcoin"],["ETH","Ethereum"],["BNB","BNB"],["SOL","Solana"],["XRP","XRP"],["ADA","Cardano"],["DOGE","Dogecoin"],["TRX","Tron"],["BCH","Bitcoin Cash"],["ZEC","Zcash"]]},
+ {"by": "Joe", "name": null, "dir": null}
 ]

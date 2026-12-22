@@ -1,188 +1,233 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>In-Law Capital trading floor</title>
-<meta name="claude:search" content="A full-screen, film-style trading floor that replays a real Bitcoin news backtest, trade by trade. A price line runs across a night skyline as each headline lands, each person's own results are listed, and a second chart shows the pot before and after fees. Banknote green and champagne look; ambient wall display or screensaver dashboard.">
+<meta name="claude:search" content="A full-screen, film-style trading floor that replays a real news-trading backtest on ten cryptocurrencies. An all-coins wall shows every pot and the combined total against a calendar clock, and each coin has its own view with price line, news popups, buy and sell stamps and profit after fees. Banknote green and champagne look; ambient wall display or screensaver dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#08241b;--deep:#051811;--ink:#f6ead0;--soft:#a9bda9;--gold:#e9cd8d;--red:#ff5a43;--line:#2b5a47}
+:root{color-scheme:dark;--bg:#08241b;--deep:#051811;--ink:#f6ead0;--soft:#a9bda9;--gold:#e9cd8d;--red:#ff5a43;--line:#2b5a47;--serif:"Bodoni Moda",Didot,Georgia,serif;--sans:"Barlow Semi Condensed",Arial Narrow,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--ink);font:500 clamp(14px,1.05vw,22px)/1.35 "Barlow Semi Condensed",Arial Narrow,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
-b,h1,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700}
-#floor{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
-b,h1,q,.big,#stamp{font-optical-sizing:none;font-variation-settings:"opsz" 6!important}
-#move,#duel .big{font-family:"Barlow Semi Condensed",Arial Narrow,sans-serif;font-weight:600}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 clamp(14px,1.05vw,24px)/1.35 var(--sans);font-variant-numeric:tabular-nums;overflow:hidden}
+h1,.big,#card q,#stamp,#alert b{font-family:var(--serif);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 6}
+.neg{color:var(--red)!important}
+button{font:600 16px var(--sans);color:var(--ink);background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#floor{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto}
+.all #desk,body:not(.all) #wall{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="floor">
+</style></head><body class="all"><div id="floor">
 <style>
 #stage{position:relative;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #stage.hit{animation:shake .35s}
 @keyframes shake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,2px)}}
-#plate{position:absolute;left:2.4vw;top:2.4vh;max-width:46%}
-#plate h1{margin:0;font-size:clamp(24px,2.7vw,58px);line-height:1.02;color:var(--gold)}
-#plate p{margin:.3em 0 0;color:var(--soft)}
+#plate{position:absolute;left:2.4vw;top:2.4vh;max-width:56%}
+#plate h1{margin:0;font-size:clamp(23px,2.5vw,58px);line-height:1.04;color:var(--gold)}
+#plate p{margin:.25em 0 0;color:var(--soft)}
 #when{position:absolute;right:2.4vw;top:2.4vh;text-align:right}
-#when b{display:block;font-size:clamp(20px,2vw,44px);line-height:1.1}
+#when .big{font-size:clamp(19px,2vw,46px);line-height:1.1}
 #when span{color:var(--soft)}
-#wire{position:absolute;left:2.4vw;top:clamp(92px,15.5vh,200px);width:min(62vw,1500px);display:flex;gap:1.6vw;align-items:center;visibility:hidden}
+#wire{position:absolute;left:2.4vw;top:clamp(86px,15.5vh,200px);width:min(62vw,1500px);display:flex;gap:1.6vw;align-items:center;visibility:hidden;z-index:1}
 #wire.on{visibility:visible}
-#card{flex:1;background:#f6ead0;color:#14251d;padding:.7em 1.1em .85em;border-radius:4px;box-shadow:0 14px 44px #0009}
+#card{flex:1;background:#f6ead0;color:#14251d;padding:.6em 1em .75em;border-radius:4px;box-shadow:0 14px 44px #0009}
 #wire.on #card{animation:pop .38s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:translateX(-70%) rotate(-3deg);opacity:0}}
 #card div{display:flex;justify-content:space-between;gap:1em;font-weight:600;color:#45594e}
-#card q{display:block;quotes:none;font:700 clamp(19px,1.95vw,42px)/1.14 "Bodoni Moda",Didot,Georgia,serif;margin-top:.15em}
-#stamp{flex:none;font:700 clamp(22px,2.8vw,62px)/1 "Bodoni Moda",Didot,serif;padding:.2em .42em;border:4px solid;border-radius:6px;transform:rotate(-6deg);opacity:0;background:#051811e6}
+#card q{display:block;quotes:none;font-size:clamp(18px,1.9vw,42px);line-height:1.14;margin-top:.15em}
+.all #wire{width:min(50vw,1200px)}.all #card q{font-size:clamp(17px,1.45vw,34px)}
+#stamp{flex:none;font-size:clamp(22px,2.8vw,62px);line-height:1;padding:.2em .42em;border:4px solid;border-radius:6px;transform:rotate(-6deg);opacity:0;background:#051811e6;color:var(--gold)}
+.all #stamp{font-size:clamp(18px,1.9vw,42px)}
 #stamp.on{opacity:1;animation:slam .22s ease-in}
 @keyframes slam{from{transform:rotate(-14deg) scale(2.6);opacity:0}}
 #alert{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;background:#d42a17;color:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
-.breaking #alert{height:clamp(76px,14vh,178px);animation:drop .3s ease-out}
+.breaking #alert{height:clamp(70px,14vh,178px);animation:drop .3s ease-out}
 @keyframes drop{from{height:0}}
-#alert b{font-size:clamp(36px,8.2vh,112px);line-height:1;white-space:nowrap}
+#alert b{font-size:clamp(36px,8vh,112px);line-height:1;white-space:nowrap}
 .breaking #plate,.breaking #when{visibility:hidden}
-.breaking #card{background:#d42a17;color:#fff}.breaking #card div{color:#ffe3d6}.breaking #card q{font-size:clamp(22px,2.7vw,60px)}
-.breaking #wire{width:min(80vw,1800px)}
-#glow{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 16vw 2vw #ff2d14}
+.breaking #card{background:#d42a17;color:#fff}.breaking #card div{color:#ffe3d6}
+body:not(.all) .breaking #card q{font-size:clamp(20px,2.6vw,60px)}body:not(.all) .breaking #wire{width:min(80vw,1800px)}
+#glow{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 14vw 1vw #ff2d14}
 .breaking #glow{opacity:.75;animation:siren .75s ease-in-out infinite alternate}
 @keyframes siren{from{opacity:.2}to{opacity:.95}}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.breaking #flash{animation:fl .45s}
-@keyframes fl{0%{opacity:.75}100%{opacity:0}}
 #pnl{position:absolute;right:2.4vw;bottom:clamp(8px,8vh,90px);text-align:right;text-shadow:0 2px 14px #051811}
-#pnl .big{font-size:clamp(38px,5.6vw,122px);line-height:1}
-#pnl span{color:var(--ink)}
+#move{font-size:clamp(34px,5.4vw,122px);line-height:1;font-weight:600}
+.all #move{font:700 clamp(38px,5.6vw,130px)/1 var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 6;color:var(--gold)}
 </style>
 <div id="stage"><canvas id="city"></canvas><canvas id="run"></canvas>
 <div id="plate"><h1 id="firm">In-Law Capital</h1><p id="sub">Replaying a real backtest, no real money.</p></div>
-<div id="when"><b id="date">Opening</b><span id="count">Loading the trades</span></div>
-<div id="glow"></div><div id="flash"></div><div id="alert"><b>Breaking news</b></div>
-<div id="wire" class="on"><div id="card"><div><span id="src">News wire</span><span id="at"></span></div><q id="head">Waiting for the first headline</q></div><div id="stamp">BUY</div></div>
-<div id="pnl"><div class="big" id="move"></div><span id="moveNote"></span></div></div>
+<div id="when"><div class="big" id="date">Opening</div><span id="count">Loading the trades</span></div>
+<div id="glow"></div><div id="alert"><b>Breaking news</b></div>
+<div id="wire"><div id="card"><div><span id="src"></span><span id="at"></span></div><q id="head"></q></div><div id="stamp">BUY</div></div>
+<div id="pnl"><div id="move"></div><span id="note"></span></div></div>
 <style>
-#desk{display:grid;grid-template-columns:1.05fr 1.9fr 1.05fr;background:var(--bg);border-top:2px solid var(--gold)}
-#desk section{padding:1.7vh 2.4vw}
+#nav{background:var(--deep);border-top:2px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr)}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:1 0 auto;padding:.45em .7em;border-right:1px solid var(--line);text-align:left;line-height:1.2;font-size:clamp(14px,1vw,23px)}
+#tabs button span{display:block;font-weight:500;color:var(--soft)}
+#tabs button:hover{background:#123c2d}
+#tabs button[aria-pressed=true]{background:var(--gold);color:#14251d}#tabs button[aria-pressed=true] span{color:#14251d!important}
+#time{display:flex;gap:12px;align-items:center;padding:0 2.4vw;color:var(--soft);background:var(--bg)}
+#time input{flex:1;height:32px;accent-color:var(--gold);cursor:pointer;margin:0}
+</style>
+<div id="nav"><div id="tabs"></div><div id="time"><span id="t0"></span><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Jump to a date"><span id="t1"></span></div></div>
+<style>
+#desk{display:grid;grid-template-columns:1.05fr 1.9fr 1.15fr;background:var(--bg)}
+#desk section{padding:1.2vh 2.4vw}
 #desk section+section{border-left:1px solid var(--line)}
-#pot .big{font-size:clamp(30px,3.7vw,82px);line-height:1.05;color:var(--gold)}
-#pot div,#duel div{color:var(--soft)}
-#pot strong,#duel strong{color:var(--ink);font-weight:600}
-#eq{width:100%;height:clamp(84px,17vh,230px);display:block}
-#eqt{color:var(--soft)}#duel{display:grid;grid-template-columns:1.75fr 1fr;gap:1.2vw;align-content:start}
-#duel article{border-top:3px solid var(--line);padding-top:.5em;transition:border-color .2s}
-#duel article.on{border-color:var(--gold)}
-#duel .name{font-size:clamp(17px,1.5vw,32px);overflow-wrap:anywhere;color:var(--ink)}
-#duel .big{font-weight:600;font-size:clamp(20px,2vw,44px);line-height:1.15;color:var(--ink)}
-@media(max-width:760px){#desk{grid-template-columns:1fr 1fr}#line{grid-column:1/-1;grid-row:1;border:0!important}#desk section{padding:10px 16px}#plate,#wire{left:16px}#when,#pnl{right:16px}#wire,.breaking #wire{width:calc(100% - 32px)}#plate p{display:none}#plate h1{font-size:22px}#wire{top:88px;gap:12px}.breaking #alert{height:68px}#alert b{font-size:38px}#eq{height:92px}#pnl{bottom:44px}#pnl .big{font-size:32px}#pnl span{font-size:13px}#duel{grid-template-columns:1fr;gap:8px}#duel .big{font-size:18px}#duel .name{font-size:15px}}
-</style>
-<div id="desk"><section id="pot"><div>£10,000 pot, after fees</div><div class="big" id="cash">£10,000</div>
-<div>Without fees: <strong id="free">£10,000</strong></div><div>Won after fees: <strong id="wins">0%</strong></div><div>Lost to fees: <strong id="burn">£0</strong></div></section>
-<section id="line"><div id="eqt">Value of the £10,000 pot, trade by trade</div><canvas id="eq" role="img" aria-label="Pot over time, with and without fees"></canvas></section>
-<section id="duel"></section></div>
-<style>
-#tape{background:var(--gold);color:#1b1a10;height:2.3em;overflow:hidden;position:relative;font-weight:600}
-#roll{position:absolute;white-space:nowrap;line-height:2.3em;left:0;will-change:transform}
+#pot .big{font-size:clamp(28px,3.3vw,76px);line-height:1.05;color:var(--gold)}
+#pot div,#who div,#eqt{color:var(--soft)}
+strong{color:var(--ink);font-weight:600}
+#eq{width:100%;height:clamp(84px,16vh,220px);display:block}
+#wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line)}
+#wall button{background:var(--bg);text-align:left;padding:.55em .8em .4em;border-radius:0;transition:background .7s;position:relative}
+#wall button:hover{background:#123c2d}
+#wall button.up{background:#5b5636;transition:none}#wall button.dn{background:#5c2a20;transition:none}
+#wall i{font-style:normal;display:flex;justify-content:space-between;gap:.5em;align-items:baseline;font-size:clamp(14px,1.15vw,27px)}
+#wall i b{font:700 1.15em var(--sans)}
+#wall canvas{width:100%;height:clamp(44px,8.6vh,118px);display:block}
+#wall small{display:block;font-size:clamp(13px,.85vw,20px);font-weight:500;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tape{background:var(--gold);color:#1b1a10;height:44px;overflow:hidden;position:relative;font-weight:600}
+#roll{position:absolute;white-space:nowrap;line-height:44px;left:0;will-change:transform}
 #roll span{margin-right:2.6em}#roll .dn{color:#a81d0c}
-#ctl{position:absolute;right:0;top:0;height:100%;display:flex;background:var(--gold);transition:opacity .4s}
+#ctl{position:absolute;right:0;top:0;height:100%;display:flex;transition:opacity .4s}
 #ctl.idle{opacity:0;pointer-events:none}#ctl:focus-within{opacity:1;pointer-events:auto}
-button{font:600 16px "Barlow Semi Condensed",Arial Narrow,sans-serif;color:#f6ead0;background:#08241b;border:0;border-left:1px solid var(--gold);padding:0 14px;min-width:44px;cursor:pointer}
-button:hover{background:#174634}button:focus-visible{outline:3px solid #a81d0c;outline-offset:-4px}
-@media(max-width:760px){#tape{height:48px}#roll{line-height:48px}button{padding:0 9px;font-size:14px}}
+#ctl button{background:var(--bg);border-left:1px solid var(--gold);padding:0 14px}#ctl button:hover{background:#174634}
+@media(max-width:760px){#desk{grid-template-columns:1fr 1fr}#line{grid-column:1/-1;grid-row:1;border:0!important}#desk section{padding:8px 16px}#plate,#wire{left:16px}#when,#pnl{right:16px}#plate p{display:none}
+#wire,.all #wire,body:not(.all) .breaking #wire{width:calc(100% - 32px);top:80px;gap:12px}.breaking #alert{height:62px}#alert b{font-size:36px}#eq{height:84px}#pnl{bottom:44px}#move{font-size:32px}#pnl span{font-size:13px}
+#wall{grid-template-columns:repeat(2,minmax(0,1fr))}#wall canvas{height:26px}#wall small{display:none}#wall button{min-height:0;padding:.3em .7em}#ctl{left:0;right:0}#ctl button{flex:1;padding:0 2px;font-size:14px}#time{padding:0 16px;font-size:13px}}
 </style>
-<div id="tape"><div id="roll"></div><div id="ctl"><button id="pause">Pause</button><button id="brk">Next breaking</button><button id="speed">Speed 1×</button><button id="fee">Fees 0.12%</button><button id="sound">Sound off</button><button id="full">Full screen</button></div></div>
+<div><div id="desk"><section id="pot"><div id="potT"></div><div class="big" id="cash"></div><div>Without fees: <strong id="free"></strong></div><div>Trades that made money: <strong id="wins"></strong></div><div>Lost to fees: <strong id="burn"></strong></div></section>
+<section id="line"><div id="eqt"></div><canvas id="eq" role="img" aria-label="Value of this coin's pot by date, with and without fees"></canvas></section>
+<section id="who"></section></div><div id="wall"></div></div>
+<div id="tape"><div id="roll"></div><div id="ctl"><button id="pause">Pause</button><button id="speed">Pace: normal</button><button id="brk">Next breaking</button><button id="tour">Tour off</button><button id="fee">Fees 0.12%</button><button id="sound">Sound off</button><button id="full">Full screen</button></div></div>
 </div>
 <script>
 {
-// ---- make it yours
-const FIRM='In-Law Capital',POT=10000;
-// Who appears, and which trades are theirs, comes from strategies.json. Only results in the repo are shown.
-let ST=[],act=0,HOLD=15,B=45;
-const $=i=>document.getElementById(i),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB'),pc=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';
-$('firm').textContent=FIRM;
-const SPD=[1,3,10,60],FEES=[12,22,0];let T=[],k=0,t=0,si=0,fi=0,paused=false,eq,cash,free,burn,wins,popped=false,done=false,stamped=false,lag=0,bits=[],last=0;
-const load=(n,f)=>{try{return JSON.parse(localStorage.getItem(n))??f}catch{return f}},save=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
-function settle(j){const g=T[j][1]*T[j][4][B+HOLD]/1e3,f=FEES[fi]/100;       // % move, % fee
-  const before=cash;free*=1+g/100;cash*=1+(g-f)/100;burn+=before*f/100;if(g>f)wins++;eq.push([free,cash]);return g}
-function rebuild(){eq=[[POT,POT]];cash=free=POT;burn=wins=0;for(let j=0;j<k;j++)settle(j);stats();drawEq()}
-function stats(){$('cash').textContent=gbp(cash);$('free').textContent=gbp(free);$('burn').textContent=gbp(burn);
-  const n=eq.length-1;$('wins').textContent=n?Math.round(100*wins/n)+'% of '+n.toLocaleString('en-GB'):'0%';people()}
-// each person's real average per trade, up to the date on screen
-const p3=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3)+'%',gain=(x,z)=>x[1]*x[4][z.before+z.hold]/1e3-FEES[fi]/100,feeTx=()=>FEES[fi]?`after ${(FEES[fi]/100).toFixed(2)}% fees`:'fees switched off';
-function people(){const now=T[k]?.[0]??'';ST.forEach((z,i)=>{const c=$('d'+i).children;if(!z.T)return;
-  const n=i===act?eq.length-1:z.T.findIndex(x=>x[0]>now),L=z.T.slice(0,n<0?z.T.length:n),av=f=>{const q=L.filter(f);return q.length?p3(q.reduce((m,x)=>m+gain(x,z),0)/q.length):'none yet'},all=av(()=>1);
-  c[2].textContent=all;c[2].style.color=all[0]==='−'?'var(--red)':'';c[3].textContent=`average of ${L.length.toLocaleString('en-GB')} trades, ${feeTx()}`;c[4].textContent=`Buys ${av(x=>x[1]>0)}, sells ${av(x=>x[1]<0)}`})}
-function cards(){$('duel').replaceChildren(...ST.map((z,i)=>{const e=document.createElement('article');e.id='d'+i;e.classList.toggle('on',i===act);
-  [['name',z.by],['who',z.T?z.name:'No results in the repo yet'],['big',''],['',''],['','']].forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;e.append(d)});
-  if(z.T&&ST.filter(q=>q.T).length>1){e.tabIndex=0;e.setAttribute('role','button');e.style.cursor='pointer';e.onclick=()=>use(i);e.onkeydown=v=>{if(v.key==='Enter')use(i)}}return e}))}
-function use(i){act=i;const z=ST[i];T=z.T;B=z.before;HOLD=z.hold;k=Math.max(0,Math.min(load('ilc-k-'+z.file,0),T.length-1))|0;done=false;$('sub').textContent=`${z.name}, by ${z.by}. Replaying a real backtest, no real money.`;cards();rebuild();tape();open()}
-function tape(){const a=[];for(let j=Math.max(0,k-14);j<k;j++){const g=gain(T[j],ST[act]);a.push([T[j][0].slice(5,10)+' '+(T[j][1]>0?'BUY ':'SELL ')+pc(g),g<0])}
-  a.push([gbp(cash)+' left. The champagne can wait.',0],[gbp(burn)+' in fees. The exchange sends its regards.',0]);
-  $('roll').replaceChildren(...[...a,...a].map(([s,d])=>{const e=document.createElement('span');e.textContent=s;if(d)e.className='dn';return e}))}
-// ---- canvases
-const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
-let R,W,H,lamps=[];
+const FIRM='In-Law Capital',START=1000,FEES=[12,22,0],DAY=864e5;      // £1,000 on each coin; fees are per round trip, in hundredths of a percent
+// Whose results appear, and which coins, comes from strategies.json. Every number is worked out from the trade files listed there.
+const $=i=>document.getElementById(i),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=s=>Date.parse(s.replace(' ','T')+(s.length>10?'Z':'T00:00Z'));
+const money=v=>(v<0?'−£':'£')+Math.round(Math.abs(v)).toLocaleString('en-GB'),pc=(v,n=2)=>(v>=0?'+':'−')+Math.abs(v).toFixed(n)+'%',num=n=>n.toLocaleString('en-GB');
+const dt=(t,h)=>new Date(t).toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',...(h?{hour:'2-digit',minute:'2-digit'}:{})});
 const nice=v=>{const m=10**Math.floor(Math.log10(v)),q=v/m;return m*(q<=1?1:q<=2?2:q<=5?5:10)};
+const load=(n,f)=>{try{return JSON.parse(localStorage.getItem(n))??f}catch{return f}},save=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
+let ST=[],S,C=[],cur=-1,fi=0,pace=1,paused=false,tour=false,tourT=0,clock=0,A=0,Z=0,last=0;
+let k=0,t=0,popped=false,done=false,stamped=false,zip=0,zipped=0,bits=[],hold=0,quiet=0,drawn=0;
+const feeTx=()=>FEES[fi]?`after ${(FEES[fi]/100).toFixed(2)}% fees`:'fees switched off';
+const raw=(c,j)=>c.T[j][1]*c.T[j][4][S.before+S.hold]/1e3,net=(c,j)=>raw(c,j)-FEES[fi]/100;
+// ---- running totals for each coin: index n = after n trades
+function prep(){for(const c of C){const n=c.T.length;c.pot=[START];c.free=[START];c.win=[0];c.burn=[0];c.sum=[[0,0]];c.cnt=[[0,0]];
+  for(let j=0;j<n;j++){const g=net(c,j),b=c.T[j][1]>0?0:1,s=[...c.sum[j]],q=[...c.cnt[j]];s[b]+=g;q[b]++;c.pot.push(c.pot[j]*(1+g/100));c.free.push(c.free[j]*(1+raw(c,j)/100));c.win.push(c.win[j]+(g>0));c.burn.push(c.burn[j]+c.pot[j]*FEES[fi]/1e4);c.sum.push(s);c.cnt.push(q)}
+  c.day=[];c.fday=[];for(let d=A,i=0;d<=Z;d+=DAY){while(i<n&&c.at[i]<=d)i++;c.day.push(c.pot[i]);c.fday.push(c.free[i])}}
+  tot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.day[i],0));ftot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.fday[i],0));top1=Math.max(...C.flatMap(c=>c.day))*1.03}
+let tot=[],ftot=[],top1=START;
+const upTo=(c,x)=>{let a=0,b=c.at.length;while(a<b){const m=a+b>>1;c.at[m]<=x?a=m+1:b=m}return a};      // trades closed by time x
+const sum=f=>C.reduce((m,c)=>m+f(c),0);
+// ---- canvases
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
+let R,W,H,lamps=[];
 function rng(s){return()=>(s=Math.imul(s^s>>>15,s|1),s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296)}
 function city(){const[x,w,h]=fit($('city')),r=rng(1987);let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#051811');g.addColorStop(.75,'#0f3f2f');g.addColorStop(1,'#1c5a42');x.fillStyle=g;x.fillRect(0,0,w,h);
-  // engraved rosette moon, like the back of a banknote
   x.strokeStyle='#e9cd8d';x.lineWidth=.7;const mx=w*.76,my=h*.42,mr=Math.min(w,h)*.3;x.globalAlpha=.2;for(let q=0;q<5;q++){x.beginPath();for(let a=0;a<=720;a++){const z=a*Math.PI/360,rr=mr*(.8+.2*Math.cos(z*24+q*1.25)*(1-q*.12));x[a?'lineTo':'moveTo'](mx+rr*Math.cos(z),my+rr*Math.sin(z))}x.stroke()}x.globalAlpha=1;lamps=[];
   for(const[c,lo,hi,bw]of[['#124332',.3,.62,.05],['#0c3125',.2,.5,.065],['#07211a',.1,.36,.085]]){let X=-10;while(X<w){const b=w*bw*(.6+r()*.8)+14,ht=h*(lo+r()*(hi-lo)),top=h-ht;x.fillStyle=c;x.fillRect(X,top,b,ht);if(r()>.55){x.fillRect(X+b*.25,top-h*.03,b*.5,h*.03);x.fillRect(X+b*.48,top-h*.1,2,h*.1)}
     const s=Math.max(9,h/70);for(let yy=top+s;yy<h;yy+=s*1.5)for(let xx=X+s*.7;xx<X+b-s*.6;xx+=s)if(r()>.77){x.fillStyle=`rgba(233,205,141,${.1+r()*.38})`;x.fillRect(xx,yy,s*.42,s*.72);if(r()>.93)lamps.push([xx,yy,s*.42,s*.72,r()*9])}X+=b+r()*8}}
-  // two desks at the window
-  [[.3,0],[.46,1]].forEach(([p])=>{const u=h*.2,X=w*p,Y=h;x.fillStyle='#03100b';x.beginPath();x.moveTo(X-u*.62,Y);x.bezierCurveTo(X-u*.6,Y-u*.55,X-u*.3,Y-u*.62,X-u*.13,Y-u*.68);x.lineTo(X+u*.13,Y-u*.68);x.bezierCurveTo(X+u*.3,Y-u*.62,X+u*.6,Y-u*.55,X+u*.62,Y);x.fill();x.beginPath();x.ellipse(X,Y-u*.9,u*.19,u*.25,0,0,7);x.fill();
-    x.strokeStyle='#e9cd8d55';x.lineWidth=1.5;x.beginPath();x.arc(X,Y-u*.9,u*.215,-1.2,.5);x.stroke();x.beginPath();x.moveTo(X+u*.15,Y-u*.66);x.bezierCurveTo(X+u*.32,Y-u*.6,X+u*.58,Y-u*.53,X+u*.61,Y-u*.05);x.stroke()})}
-function drawEq(){const c=$('eq'),[x,w,h]=fit(c),n=eq.length,fs=Math.max(13,Math.min(20,w/45)),l=fs*4.2,rr=fs*4.3,pw=w-l-rr,ph=h-fs*1.9;x.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
-  const top=Math.max(...eq.map(e=>Math.max(e[0],e[1])),POT)*1.04,Y=v=>4+(ph-4)*(1-v/top),X=i=>l+pw*i/Math.max(n-1,1),st=Math.max(1,Math.floor(n/900)),sp=nice(top/3);
-  for(let z=0;z<=top;z+=sp){x.strokeStyle='#2b5a47';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(z));x.lineTo(l+pw,Y(z));x.stroke();x.fillStyle='#d5dcc6';x.textAlign='right';x.fillText(gbp(z),l-7,Math.max(fs*.8,Y(z)+fs*.35))}
-  const day=j=>new Date(T[Math.min(j,T.length-1)][0].slice(0,10)+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),tk=n<4?[0]:w<420?[0,n-1]:[0,(n-1)/2|0,n-1];
-  tk.forEach((i,j)=>{x.textAlign=j===0?'left':i===n-1?'right':'center';x.fillStyle='#d5dcc6';x.fillText(day(i?i-1:0),X(i),h-fs*.3)});x.textAlign='left';
-  for(const[j,col,t]of[[0,'#a9bda9','No fees'],[1,'#e9cd8d','Fees']]){x.strokeStyle=col;x.lineWidth=j?3:1.8;x.beginPath();for(let i=0;i<n;i+=st)x[i?'lineTo':'moveTo'](X(i),Y(eq[i][j]));x.lineTo(X(n-1),Y(eq[n-1][j]));x.stroke();x.fillStyle=col;let y=Y(eq[n-1][j]);const o=Y(eq[n-1][1-j]);if(Math.abs(y-o)<fs*1.1)y=Math.max((y+o)/2,fs*1.3)+(j?.58:-.58)*fs;x.fillText(t,(n>1?X(n-1):l)+7,Math.max(fs,y+fs*.35))}}
-function frame(q,time){R.clearRect(0,0,W,H);for(const l of lamps){const a=.35+.35*Math.sin(time/900+l[4]*7);R.fillStyle=`rgba(255,226,160,${a})`;R.fillRect(l[0],l[1],l[2],l[3])}
-  const d=T[k];if(!d)return;const P=d[4],n=P.length,end=Math.max(1,Math.min(q,B+HOLD)),i0=Math.floor(end),v=i0>=n-1?P[n-1]:P[i0]+(P[i0+1]-P[i0])*(end-i0);
-  let lo=1e9,hi=-1e9;for(let i=0;i<=B+HOLD;i++){lo=Math.min(lo,P[i]);hi=Math.max(hi,P[i])}const pad=Math.max((hi-lo)*.1,20);lo-=pad;hi+=pad;
-  const top=W<700?Math.max(H*.5,186):H*.41,bot=H-Math.max(13,W/105)*(W<700?2.1:3.4),fs=Math.max(13,W/105),L=W*.024+fs*(d[3]<10?3.9:4.3),X=i=>L+(W*.8-L+W*.024)*i/(B+HOLD),Y=p=>bot-(bot-top)*(p-lo)/(hi-lo);const lab=(x,tx,px,py,al)=>{x.textAlign=al;x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#051811';x.strokeText(tx,px,py);x.fillStyle='#f6ead0';x.fillText(tx,px,py);x.textAlign='left'};
-  R.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
-  const pr0=p=>d[3]*(1+p/1e5),a0=pr0(lo),a1=pr0(hi),sp=nice((a1-a0)/4),dp=Math.max(0,-Math.floor(Math.log10(sp)+1e-9));R.lineWidth=1;
-  for(let z=Math.ceil(a0/sp)*sp;z<=a1;z+=sp){const yy=Y((z/d[3]-1)*1e5);R.lineWidth=1;R.strokeStyle='#f6ead030';R.beginPath();R.moveTo(L,yy);R.lineTo(X(B+HOLD),yy);R.stroke();lab(R,'$'+z.toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp}),L-8,yy+fs*.35,'right')}
-  const t0=Date.parse(d[0].replace(' ','T')+'Z')+6e4,gap=W<700?30:15;
-  for(let i=B%gap;i<=B+HOLD;i+=gap){R.lineWidth=1.5;R.strokeStyle='#f6ead0aa';R.beginPath();R.moveTo(X(i),bot);R.lineTo(X(i),bot+7);R.stroke();lab(R,new Date(t0+(i-B)*6e4).toISOString().slice(11,16),X(i),bot+fs*1.45,'center')}
-  if(W>=700)lab(R,'Bitcoin price in dollars, minute by minute (UTC)',L,bot+fs*2.8,'left');
-  const g=d[1]*v-FEES[fi]*10,live=q>=B,col=live?(g>=0?'#e9cd8d':'#ff5a43'):'#f6ead0';
-  const trace=()=>{R.beginPath();R.moveTo(X(0),Y(P[0]));for(let i=1;i<=i0;i++)R.lineTo(X(i),Y(P[i]));R.lineTo(X(end),Y(v))};
-  trace();R.lineTo(X(end),bot);R.lineTo(X(0),bot);const gr=R.createLinearGradient(0,top,0,bot);gr.addColorStop(0,col+'44');gr.addColorStop(1,col+'00');R.fillStyle=gr;R.fill();
-  R.lineJoin='round';for(const[lw,a]of[[16,'1c'],[8,'38'],[3.5,'ff']]){trace();R.strokeStyle=col+a;R.lineWidth=lw;R.stroke()}
-  if(live){R.strokeStyle='#f6ead099';R.lineWidth=1.5;R.setLineDash([5,6]);R.beginPath();R.moveTo(X(B),top-8);R.lineTo(X(B),bot);R.moveTo(X(B),Y(0));R.lineTo(X(B+HOLD),Y(0));R.stroke();R.setLineDash([]);if(W>=700)lab(R,`${d[1]>0?'Bought':'Sold'} at $${d[3].toLocaleString('en-GB',{maximumFractionDigits:d[3]<10?4:0})}`,X(B)+10,bot-10,'left')}
-  const pr=5+3*Math.sin(time/120);R.fillStyle=col;R.beginPath();R.arc(X(end),Y(v),6,0,7);R.fill();R.strokeStyle=col+'88';R.lineWidth=2;R.beginPath();R.arc(X(end),Y(v),8+pr,0,7);R.stroke();
-  bits=bits.filter(b=>b.y<H+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=b.s;R.save();R.translate(b.x,b.y);R.rotate(b.a);R.scale(1,Math.cos(b.a*1.7));R.fillStyle=b.c;R.fillRect(-11,-5,22,10);R.strokeStyle='#08241b';R.lineWidth=1;R.strokeRect(-8,-3,16,6);R.restore()}
-  if(live){$('move').textContent=pc(g/1e3);$('move').style.color=col}}
+  for(const p of[.3,.46]){const u=h*.2,X=w*p,Y=h;x.fillStyle='#03100b';x.beginPath();x.moveTo(X-u*.62,Y);x.bezierCurveTo(X-u*.6,Y-u*.55,X-u*.3,Y-u*.62,X-u*.13,Y-u*.68);x.lineTo(X+u*.13,Y-u*.68);x.bezierCurveTo(X+u*.3,Y-u*.62,X+u*.6,Y-u*.55,X+u*.62,Y);x.fill();x.beginPath();x.ellipse(X,Y-u*.9,u*.19,u*.25,0,0,7);x.fill();
+    x.strokeStyle='#e9cd8d55';x.lineWidth=1.5;x.beginPath();x.arc(X,Y-u*.9,u*.215,-1.2,.5);x.stroke();x.beginPath();x.moveTo(X+u*.15,Y-u*.66);x.bezierCurveTo(X+u*.32,Y-u*.6,X+u*.58,Y-u*.53,X+u*.61,Y-u*.05);x.stroke()}}
+const lab=(x,tx,px,py,al,c='#f6ead0')=>{x.textAlign=al;x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#051811';x.strokeText(tx,px,py);x.fillStyle=c;x.fillText(tx,px,py);x.textAlign='left'};
+const months=()=>{const o=[];for(let y=new Date(A).getUTCFullYear(),m=0;;m+=3){const d=Date.UTC(y,m,1);if(d>Z)break;if(d>=A)o.push(d)}return o};
+const mon=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',year:'numeric'});
+function glow(now){R.clearRect(0,0,W,H);for(const l of lamps){R.fillStyle=`rgba(255,226,160,${.35+.35*Math.sin(now/900+l[4]*7)})`;R.fillRect(l[0],l[1],l[2],l[3])}}
+function stroke(x,pts,col,lws){for(const[lw,a]of lws){x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0],p[1]));x.strokeStyle=col+a;x.lineWidth=lw;x.lineJoin='round';x.stroke()}}
+function confetti(){bits=bits.filter(b=>b.y<H+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=b.s;R.save();R.translate(b.x,b.y);R.rotate(b.a);R.scale(1,Math.cos(b.a*1.7));R.fillStyle=b.c;R.fillRect(-11,-5,22,10);R.strokeStyle='#08241b';R.lineWidth=1;R.strokeRect(-8,-3,16,6);R.restore()}}
+// the wall: combined value of all pots against the calendar
+function totalChart(now){glow(now);const fs=Math.max(13,W/105),L=W*.024+fs*4,r=W<700?W-16:W*.8,top=W<700?H*.52:H*.48,bot=H-fs*2.4,hi=START*C.length*1.04,full=tot.concat(ftot),lo=Math.floor(Math.min(...full)/1000)*1000*.98;
+  const X=d=>L+(r-L)*(d-A)/(Z-A),Y=v=>bot-(bot-top)*(v-lo)/(hi-lo),sp=nice((hi-lo)/3);R.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
+  for(let z=Math.ceil(lo/sp)*sp;z<=hi;z+=sp){R.strokeStyle='#f6ead030';R.lineWidth=1;R.beginPath();R.moveTo(L,Y(z));R.lineTo(r,Y(z));R.stroke();lab(R,money(z),L-8,Y(z)+fs*.35,'right')}
+  months().forEach((d,i)=>{if(W<700&&i%3)return;lab(R,mon(d),X(d),bot+fs*1.5,i?'center':'left')});
+  const n=Math.floor((clock-A)/DAY),line=(a,v)=>{const p=[];for(let i=0;i<=n;i++)p.push([X(A+i*DAY),Y(a[i])]);p.push([X(clock),Y(v)]);return p},f=sum(c=>c.free[upTo(c,clock)]),v=sum(c=>c.pot[upTo(c,clock)]),pf=line(ftot,f),p=line(tot,v);
+  stroke(R,pf,'#cfe0c8',[[2,'cc']]);R.beginPath();p.forEach((q,i)=>R[i?'lineTo':'moveTo'](q[0],q[1]));R.lineTo(X(clock),bot);R.lineTo(L,bot);const g=R.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#e9cd8d55');g.addColorStop(1,'#e9cd8d00');R.fillStyle=g;R.fill();stroke(R,p,'#e9cd8d',[[14,'1c'],[7,'38'],[3.5,'ff']]);
+  const e=X(clock),ya=Y(f),yb=Math.max(Y(v),ya+fs*1.15),al=e>r-fs*7?'right':'left',o=al==='right'?-10:14;if(clock-A>20*DAY){lab(R,'Without fees',e+o,ya-6,al,'#cfe0c8');lab(R,'After fees',e+o,yb+fs*.9,al,'#e9cd8d')}
+  R.fillStyle='#e9cd8d';R.beginPath();R.arc(e,Y(v),6+2*Math.sin(now/200),0,7);R.fill();confetti()}
+function tile(c){const[x,w,h]=fit(c.cv),n=Math.floor((clock-A)/DAY),i=upTo(c,clock),X=d=>w*(d-A)/(Z-A),Y=v=>h-2-(h-4)*v/top1,col=c.pot[i]>=START?'#e9cd8d':'#ff5a43';x.strokeStyle='#a9bda966';x.setLineDash([3,4]);x.beginPath();x.moveTo(0,Y(START));x.lineTo(w,Y(START));x.stroke();x.setLineDash([]);
+  const p=[];for(let q=0;q<=n;q+=2)p.push([X(A+q*DAY),Y(c.day[q])]);p.push([X(clock),Y(c.pot[i])]);x.beginPath();p.forEach((q,j)=>x[j?'lineTo':'moveTo'](q[0],q[1]));x.lineTo(X(clock),h);x.lineTo(0,h);x.fillStyle=col+'22';x.fill();stroke(x,p,col,[[2.4,'ff']])}
+// one coin: price around the headline
+function frame(q,now){glow(now);const c=C[cur],d=c?.T[k];if(!d)return;const B=S.before,HO=S.hold,P=d[4],end=Math.max(1,Math.min(q,B+HO)),i0=Math.floor(end),v=i0>=B+HO?P[B+HO]:P[i0]+(P[i0+1]-P[i0])*(end-i0);
+  let lo=1e9,hi=-1e9;for(let i=0;i<=B+HO;i++){lo=Math.min(lo,P[i]);hi=Math.max(hi,P[i])}const pad=Math.max((hi-lo)*.1,20);lo-=pad;hi+=pad;
+  const at=p=>d[3]*(1+p/1e5),sp=nice((at(hi)-at(lo))/4),dp=Math.max(0,-Math.floor(Math.log10(sp)+1e-9)),us=z=>'$'+z.toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp}),fs=Math.max(13,W/105);
+  const top=W<700?Math.max(H*.5,186):H*.43,bot=H-fs*(W<700?2.1:3.4),L=W*.024+fs*4.4,X=i=>L+(W*.824-L)*i/(B+HO),Y=p=>bot-(bot-top)*(p-lo)/(hi-lo);R.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
+  for(let z=Math.ceil(at(lo)/sp)*sp;z<=at(hi);z+=sp){const y=Y((z/d[3]-1)*1e5);R.lineWidth=1;R.strokeStyle='#f6ead030';R.beginPath();R.moveTo(L,y);R.lineTo(X(B+HO),y);R.stroke();lab(R,us(z),L-8,y+fs*.35,'right')}
+  const t0=ms(d[0])+6e4,gap=W<700?30:15;for(let i=B%gap;i<=B+HO;i+=gap){R.lineWidth=1.5;R.strokeStyle='#f6ead0aa';R.beginPath();R.moveTo(X(i),bot);R.lineTo(X(i),bot+7);R.stroke();lab(R,new Date(t0+(i-B)*6e4).toISOString().slice(11,16),X(i),bot+fs*1.45,'center')}
+  if(W>=700)lab(R,`${c.name} price in dollars, minute by minute (UTC)`,L,bot+fs*2.8,'left');
+  const g=d[1]*v-FEES[fi]*10,live=q>=B,col=live?(g>=0?'#e9cd8d':'#ff5a43'):'#f6ead0',p=[];for(let i=0;i<=i0;i++)p.push([X(i),Y(P[i])]);p.push([X(end),Y(v)]);
+  R.beginPath();p.forEach((a,i)=>R[i?'lineTo':'moveTo'](a[0],a[1]));R.lineTo(X(end),bot);R.lineTo(L,bot);const gr=R.createLinearGradient(0,top,0,bot);gr.addColorStop(0,col+'44');gr.addColorStop(1,col+'00');R.fillStyle=gr;R.fill();stroke(R,p,col,[[16,'1c'],[8,'38'],[3.5,'ff']]);
+  if(live){R.strokeStyle='#f6ead099';R.lineWidth=1.5;R.setLineDash([5,6]);R.beginPath();R.moveTo(X(B),top-8);R.lineTo(X(B),bot);R.moveTo(X(B),Y(0));R.lineTo(X(B+HO),Y(0));R.stroke();R.setLineDash([]);if(W>=700)lab(R,`${d[1]>0?'Bought':'Sold'} at $${d[3].toLocaleString('en-GB',{maximumFractionDigits:Math.max(dp,d[3]<10?4:0)})}`,X(B)+10,bot-10,'left');$('move').textContent=pc(g/1e3);$('move').className=g<0?'neg':''}
+  R.fillStyle=col;R.beginPath();R.arc(X(end),Y(v),6,0,7);R.fill();R.strokeStyle=col+'88';R.lineWidth=2;R.beginPath();R.arc(X(end),Y(v),13+3*Math.sin(now/120),0,7);R.stroke();confetti()}
+function potChart(){const c=C[cur],[x,w,h]=fit($('eq')),fs=Math.max(13,Math.min(20,w/45)),l=fs*3.6,pw=w-l-fs*4.3,ph=h-fs*1.9,hi=Math.max(...c.day,...c.fday,START)*1.04,n=upTo(c,clock),X=d=>l+pw*(d-A)/(Z-A),Y=v=>4+(ph-4)*(1-v/hi);x.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
+  for(let z=0,sp=nice(hi/3);z<=hi;z+=sp){x.strokeStyle='#2b5a47';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(z));x.lineTo(l+pw,Y(z));x.stroke();x.fillStyle='#d5dcc6';x.textAlign='right';x.fillText(money(z),l-7,Math.max(fs*.8,Y(z)+fs*.35))}
+  const M=months();M.forEach((d,i)=>{if(i%(w<420?4:2))return;x.fillStyle='#d5dcc6';x.textAlign=i?'center':'left';x.fillText(mon(d),X(d),h-fs*.3)});x.textAlign='left';
+  const en=[c.free[n],c.pot[n]];[[c.fday,'#a9bda9','No fees'],[c.day,'#e9cd8d','Fees']].forEach(([a,col,tx],j)=>{const p=[];for(let q=0,m=Math.floor((clock-A)/DAY);q<=m;q++)p.push([X(A+q*DAY),Y(a[q])]);p.push([X(clock),Y(en[j])]);stroke(x,p,col,[[j?3:1.8,'ff']]);let y=Y(en[j]);const o=Y(en[1-j]);if(Math.abs(y-o)<fs*1.1)y=Math.max((y+o)/2,fs*1.3)+(j?.58:-.58)*fs;x.fillStyle=col;x.fillText(tx,X(clock)+7,Math.max(fs,y+fs*.35))})}
 // ---- sound, only after a click
 let ac=null,snd=false;function beep(f,l=.12,v=.05,ty='triangle'){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(1e-4,ac.currentTime+l);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+l)}
-const bell=()=>[0,160,320].forEach(m=>setTimeout(()=>{beep(1180,.9,.05);beep(1770,.7,.025)},m));
-// ---- one trade: 3s run-up, 4.5s in the trade, 1.5s to look at the damage
-function open(){t=0;popped=done=stamped=false;const d=T[k];lag=d[6]?2.2:.9;$('stamp').className='';$('wire').className='';$('stage').classList.remove('breaking');$('move').textContent='';$('moveNote').textContent='';$('date').textContent=new Date(d[0].replace(' ','T')+'Z').toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});$('count').textContent=`Trade ${(k+1).toLocaleString('en-GB')} of ${T.length.toLocaleString('en-GB')}`}
-function pop(loud){const d=T[k];$('head').textContent=d[2];$('src').textContent=d[5];$('at').textContent=d[0].slice(11)+' UTC';$('wire').className='on';
-  if(d[6]&&loud){$('stage').classList.add('breaking');[0,1,2,3].forEach(i=>setTimeout(()=>beep(i%2?660:880,.28,.09,'sawtooth'),i*300))}else if(loud){beep(1500,.06,.05);setTimeout(()=>beep(2000,.08,.04),80)}}
-function next(){k++;if(k>=T.length){k=0;rebuild()}save('ilc-k-'+ST[act].file,k);open()}
-function step(now){requestAnimationFrame(step);const dt=Math.min(now-last,100)/1e3;last=now;if(!T.length||paused&&dt)return;const s=SPD[si];
-  if(s===60){for(let j=0;j<4;j++){settle(k);k++;if(k>=T.length){k=0;rebuild()}}save('ilc-k-'+ST[act].file,k);open();pop(false);popped=true;frame(B+HOLD,now);stats();if(now%5<1.2)drawEq();return}
-  t+=dt*s;const d=T[k],E=2.4+lag,q=t<2.4?(B-1)*t/2.4:t<E?B-1+.98*(t-2.4)/lag:Math.min(B+HOLD,B+HOLD*(t-E)/4.5);
-  if(t>=2.4&&!popped){popped=true;pop(true)}
-  if(t>=E&&!stamped){stamped=true;const e=$('stamp');e.textContent=d[1]>0?'BUY':'SELL';e.style.color=d[1]>0?'var(--gold)':'var(--red)';e.className='on';$('moveNote').textContent=`Profit or loss, ${feeTx()}`;beep(d[1]>0?520:260,.25,.08)}
+const bell=()=>[0,160,320].forEach(m=>setTimeout(()=>{beep(1180,.9,.05);beep(1770,.7,.025)},m)),siren=()=>[0,1,2,3].forEach(i=>setTimeout(()=>beep(i%2?660:880,.28,.09,'sawtooth'),i*300));
+const cheer=()=>{if(!rm)for(let i=0;i<90;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,s:.03+Math.random()*.06,c:i%3?'#e9cd8d':'#8fc7a2'})};
+// ---- text around the pictures
+function popup(c,d,stamp){$('wire').className='';void $('wire').offsetWidth;$('wire').className='on';$('head').textContent=d[2];$('src').textContent=(cur<0?c.name+', ':'')+d[5];$('at').textContent=(cur<0?dt(ms(d[0]),1):d[0].slice(11))+' UTC';$('stage').classList.toggle('breaking',!!d[6]);if(stamp)mark(d);else $('stamp').className=''}
+function mark(d){const e=$('stamp');e.textContent=d[1]>0?'BUY':'SELL';e.style.color=d[1]>0?'var(--gold)':'var(--red)';e.className='on'}
+const unpop=()=>{$('wire').className='';$('stage').classList.remove('breaking')};
+function tabs(){const v=sum(c=>c.pot[upTo(c,clock)]),T0=START*C.length,b=$('tabs').children;const put=(e,p)=>{const s=e.children[0];s.textContent=pc(p,1);s.className=p<0?'neg':''};put(b[0],100*(v/T0-1));C.forEach((c,i)=>put(b[i+1],100*(c.pot[upTo(c,clock)]/START-1)));$('scrub').value=1000*(clock-A)/(Z-A)}
+function wallText(){let n=0;C.forEach(c=>{const i=upTo(c,clock),e=c.el;n+=i;e.children[0].children[1].textContent=money(c.pot[i]);e.children[0].children[1].className=c.pot[i]<START?'neg':'';e.children[2].textContent=i?`${num(i)} trades. ${c.T[i-1][1]>0?'Buy':'Sell'} ${pc(net(c,i-1))}: ${c.T[i-1][2]}`:'No trades yet'});
+  $('date').textContent=dt(clock);$('count').textContent=`${num(n)} of ${num(sum(c=>c.T.length))} trades`;$('move').className='';$('move').textContent=money(sum(c=>c.pot[upTo(c,clock)]));$('note').textContent=`All ${C.length} pots, from ${money(START*C.length)}, ${feeTx()}`}
+function deskText(){const c=C[cur],n=upTo(c,clock),av=b=>c.cnt[n][b]?pc(c.sum[n][b]/c.cnt[n][b],3):'none yet';$('potT').textContent=`${c.name} pot, ${feeTx()}`;$('cash').textContent=money(c.pot[n]);$('free').textContent=money(c.free[n]);$('wins').textContent=n?`${Math.round(100*c.win[n]/n)}% of ${num(n)}`:'none yet';$('burn').textContent=money(c.burn[n]);$('eqt').textContent=`Value of the £${num(START)} on ${c.name}`;
+  const all=n?(c.sum[n][0]+c.sum[n][1])/n:0;$('who').innerHTML='<div></div><div><strong></strong> average per trade</div><div>Buys <strong></strong></div><div>Sells <strong></strong></div><div></div>';const e=$('who').children,s=$('who').querySelectorAll('strong');e[0].textContent=`${S.name}, by ${S.by}`;s[0].textContent=n?pc(all,3):'No';s[0].className=all<0?'neg':'';s[1].textContent=av(0);s[2].textContent=av(1);e[4].textContent=ST.filter(z=>!z.dir).map(z=>`${z.by}: no results in the repo yet`).join('. ')}
+function tape(){const a=[],L=[];for(const c of cur<0?C:[C[cur]]){const n=upTo(c,clock);for(let j=Math.max(0,n-(cur<0?3:14));j<n;j++)L.push([c.at[j],`${c.sym} ${c.T[j][0].slice(8,10)}/${c.T[j][0].slice(5,7)} ${c.T[j][1]>0?'BUY':'SELL'} ${pc(net(c,j))}`,net(c,j)<0])}
+  L.sort((p,q)=>p[0]-q[0]).slice(-16).forEach(p=>a.push([p[1],p[2]]));const G=cur<0?C:[C[cur]],v=G.reduce((m,c)=>m+c.pot[upTo(c,clock)],0),f=G.reduce((m,c)=>m+c.burn[upTo(c,clock)],0);a.push([money(v)+' left. The champagne can wait.',0],[money(f)+' in fees. The exchange sends its regards.',0]);
+  $('roll').replaceChildren(...[...a,...a].map(([s,d])=>{const e=document.createElement('span');e.textContent=s;if(d)e.className='dn';return e}))}
+// ---- navigation
+function go(i,keep){cur=(i+1+C.length+1)%(C.length+1)-1;document.body.classList.toggle('all',cur<0);unpop();hold=0;zip=zipped=0;[...$('tabs').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===cur+1));const tb=$('tabs').children[cur+1];$('tabs').scrollTo({left:tb.offsetLeft-$('tabs').clientWidth/2+tb.clientWidth/2});
+  $('firm').textContent=cur<0?FIRM:C[cur].name;$('sub').textContent=cur<0?'Ten coins, one strategy. Replaying a real backtest, no real money.'.replace('Ten',C.length===10?'Ten':C.length):`${FIRM}. Replaying a real backtest, no real money.`;$('move').textContent=$('note').textContent='';if(!keep)tourT=0;
+  if(cur>=0){k=upTo(C[cur],clock);if(k>=C[cur].T.length){k=0;clock=A}pick()}refresh();requestAnimationFrame(size)}
+function refresh(){tabs();tape();if(cur<0){wallText();C.forEach(tile)}else{deskText();potChart()}}
+function jump(x){clock=Math.max(A,Math.min(Z-1,x));bits=[];unpop();hold=0;if(cur>=0){k=Math.min(upTo(C[cur],clock),C[cur].T.length-1);zip=zipped=0;pick()}refresh();save('ilc-clock',clock)}
+// normal pace plays the biggest moves and breaking news in full; every other trade is counted but fast-forwarded
+const star=(c,j)=>pace===0||pace===1&&(c.T[j][6]||Math.abs(raw(c,j))>=c.cut);
+function pick(){zip=star(C[cur],k)?0:1;if(!zip)open();else{unpop();$('move').textContent='';}}
+function open(){const c=C[cur],d=c.T[k];t=0;popped=done=stamped=false;unpop();$('move').textContent=$('note').textContent='';$('date').textContent=dt(ms(d[0]),1);$('count').textContent=`Trade ${num(k+1)} of ${num(c.T.length)}`+(zipped?`, after ${num(zipped)} smaller ones`:'');zipped=0}
+function next(){const c=C[cur];k++;if(k>=c.T.length){k=0;clock=A;refresh()}pick()}
+function coinStep(dts,now){const c=C[cur];if(zip){quiet+=dts*(pace===2?55:32);let moved=false;while(quiet>=1&&zip){quiet--;clock=c.at[k];zipped++;moved=true;k++;if(k>=c.T.length){k=0;clock=A;zipped=0}if(star(c,k))zip=0}
+    if(moved){$('date').textContent=dt(clock);$('count').textContent=`Fast-forwarding, trade ${num(k+1)} of ${num(c.T.length)}`;$('note').textContent=pace===2?'':'Skipping to the next big one'}
+    glow(now);confetti();if(now-drawn>90){drawn=now;deskText();potChart();tabs()}if(!zip){refresh();open()}return}
+  t+=dts*(pace===0?1:1.35);const d=c.T[k],lag=d[6]?2:.8,E=2.2+lag,B=S.before,q=t<2.2?(B-1)*t/2.2:t<E?B-1+.98*(t-2.2)/lag:Math.min(B+S.hold,B+S.hold*(t-E)/4);
+  if(t>=2.2&&!popped){popped=true;popup(c,d);d[6]?siren():beep(1700,.08,.05)}
+  if(t>=E&&!stamped){stamped=true;mark(d);$('note').textContent=`Profit or loss, ${feeTx()}`;beep(d[1]>0?520:260,.25,.08)}
   frame(q,now);
-  if(t>=E+4.5&&!done){done=true;const g=settle(k)-FEES[fi]/100;$('moveNote').textContent='Closed. '+(g>0?`Profit ${feeTx()}`:g>-FEES[fi]/100?'Right call, but the fees ate it':'Wrong way. Next!');stats();drawEq();tape();
-    if(g>.35){bell();if(!rm)for(let i=0;i<90;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,s:.03+Math.random()*.06,c:i%3?'#e9cd8d':'#8fc7a2'})}
-    else if(g<-.35){beep(90,.6,.12,'sawtooth');$('stage').classList.remove('hit');void $('stage').offsetWidth;$('stage').classList.add('hit')}}
-  if(t>=E+(d[6]?7.5:6.2))next()}
+  if(t>=E+4&&!done){done=true;clock=c.at[k];const g=net(c,k);$('note').textContent=g>0?`Profit ${feeTx()}`:raw(c,k)>0?'Right call, but the fees ate it':'Wrong way. Next!';refresh();if(g>.35){bell();cheer()}else if(g<-.35){beep(90,.6,.12,'sawtooth');$('stage').classList.remove('hit');void $('stage').offsetWidth;$('stage').classList.add('hit')}}
+  if(t>=E+(d[6]?6.6:5.6))next()}
+function wallStep(dts,now){const from=clock;clock+=dts*DAY*[.7,2.2,9][pace]*(hold>0&&$('stage').classList.contains('breaking')?.12:1);if(clock>=Z){clock=Z;hold=Math.max(hold,.01);quiet+=dts;if(quiet>8){quiet=0;clock=A;unpop()}}
+  hold-=dts;let best=null;for(const c of C){const a=upTo(c,from),b=upTo(c,clock);if(b>a){const g=net(c,b-1);if(pace<2){c.el.classList.add(g>=0?'up':'dn');setTimeout(()=>c.el.classList.remove('up','dn'),90)}for(let j=a;j<b;j++){const s=(c.T[j][6]?100:0)+Math.abs(raw(c,j));if(!best||s>best[0])best=[s,c,j]}}}
+  if(best&&(best[0]>=100||hold<=0)&&pace<2){const d=best[1].T[best[2]];hold=d[6]?3.2:2;popup(best[1],d,true);if(d[6])siren();else beep(1700,.06,.03)}else if(hold<=-1.5&&$('wire').className)unpop();
+  totalChart(now);if(now-drawn>120){drawn=now;tabs();wallText();C.forEach(tile);if(Math.floor(from/DAY/7)!==Math.floor(clock/DAY/7))tape()}}
+function step(now){requestAnimationFrame(step);const d=Math.min(now-last,100)/1e3;last=now;if(paused)return;cur<0?wallStep(d,now):coinStep(d,now);if(now%4000<20)save('ilc-clock',clock);if(tour){tourT+=d;if(tourT>(cur<0?60:40)&&(cur<0||zip||done)){tourT=0;go(cur+1,true)}}}
 let tx=0,tl=0;function crawl(n){requestAnimationFrame(crawl);const d=Math.min(n-tl,100);tl=n;if(rm||paused)return;const w=$('roll').scrollWidth/2;tx=w?(tx+d*.05)%w:0;$('roll').style.transform=`translateX(${-tx}px)`}
-function size(){[R,W,H]=fit($('run'));city();if(eq)drawEq()}
-$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause'};
-$('brk').onclick=()=>{let j=k+1;while(j<T.length&&!T[j][6])j++;if(j>=T.length)j=T.findIndex(x=>x[6]);k=Math.max(0,j);save('ilc-k-'+ST[act].file,k);rebuild();tape();open()};
-$('speed').onclick=e=>{si=(si+1)%4;e.target.textContent=si===3?'Speed max':`Speed ${SPD[si]}×`};
-$('fee').onclick=e=>{fi=(fi+1)%3;e.target.textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';const d=done;if(d)k++;rebuild();if(d)k--;tape();if(stamped&&!done)$('moveNote').textContent=`Profit or loss, ${feeTx()}`};
-$('sound').onclick=e=>{snd=!snd;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{snd=false}e.target.textContent=snd?'Sound on':'Sound off';if(snd)bell()};
+function size(){city();[R,W,H]=fit($('run'));if(!C.length)return;if(cur<0){totalChart(last);C.forEach(tile)}else{potChart();if(paused&&!zip)frame(S.before+S.hold,last)}}
+// ---- controls
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Play':'Pause'};
+$('speed').onclick=()=>{pace=(pace+1)%3;$('speed').textContent='Pace: '+['slow','normal','fast'][pace];if(cur>=0&&!zip&&pace===2)pick()};
+$('tour').onclick=()=>{tour=!tour;tourT=0;$('tour').textContent=tour?'Tour on':'Tour off'};
+$('fee').onclick=()=>{fi=(fi+1)%3;$('fee').textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';prep();refresh();if(cur>=0&&stamped&&!done&&!zip)$('note').textContent=`Profit or loss, ${feeTx()}`};
+$('brk').onclick=()=>{const G=cur<0?C:[C[cur]];let b=null;for(const lap of[0,1]){for(const c of G)for(let j=0;j<c.T.length;j++)if(c.T[j][6]&&(lap||c.at[j]>clock+1)&&(!b||c.at[j]<b[1].at[b[2]]))b=[0,c,j];if(b)break}if(!b){$('note').textContent='No breaking news for this coin';return}
+  if(cur<0)jump(b[1].at[b[2]]-DAY*.6);else{clock=b[1].at[b[2]]-1;k=b[2];zipped=0;zip=0;refresh();open()}};
+$('sound').onclick=()=>{snd=!snd;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{snd=false}$('sound').textContent=snd?'Sound on':'Sound off';if(snd)bell()};
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
+$('scrub').oninput=e=>jump(A+(Z-A)*e.target.value/1000);
+addEventListener('keydown',e=>{if(e.target.id==='scrub'||!C.length)return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('pause').click()}});
 let idle;const wake=()=>{$('ctl').classList.remove('idle');document.body.style.cursor='';clearTimeout(idle);idle=setTimeout(()=>{$('ctl').classList.add('idle');document.body.style.cursor='none'},6000)};['pointermove','pointerdown','keydown'].forEach(x=>addEventListener(x,wake));wake();
-const ro=new ResizeObserver(size);ro.observe($('stage'));size();
 const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-get('strategies.json').then(async m=>{for(const z of m)z.T=z.file?await get(z.file):null;ST=m;use(m.findIndex(z=>z.T));document.fonts?.ready.then(()=>{size()});requestAnimationFrame(n=>{last=n;step(n)});requestAnimationFrame(crawl)}).catch(()=>{$('count').textContent='Could not load the results';$('head').textContent='The trades file did not load. Open this page from a web address, not by double-clicking the file.'});
+get('strategies.json').then(async m=>{ST=m;S=m.find(z=>z.dir);A=ms(S.start);Z=ms(S.end);let n=0;
+  const T=await Promise.all(S.coins.map(([s])=>get(`${S.dir}/${s}.json`).then(j=>{$('count').textContent=`Loaded ${++n} of ${S.coins.length} coins`;return j})));
+  C=S.coins.map(([sym,name],i)=>{const T0=T[i],c={sym,name,T:T0,at:T0.map(d=>ms(d[0])+(S.hold+1)*6e4)},a=T0.map(d=>Math.abs(d[4][S.before+S.hold]/1e3)).sort((p,q)=>q-p);c.cut=a[Math.min(a.length-1,Math.max(12,Math.round(a.length*.03)))];return c});
+  $('tabs').replaceChildren(...['All coins',...C.map(c=>c.sym)].map((x,i)=>{const b=document.createElement('button');b.textContent=x;b.append(document.createElement('span'));b.onclick=()=>go(i-1);return b}));
+  $('wall').replaceChildren(...C.map((c,i)=>{const b=document.createElement('button');b.innerHTML='<i><b></b><span></span></i><canvas></canvas><small></small>';b.querySelector('b').textContent=c.name;c.el=b;c.cv=b.querySelector('canvas');b.onclick=()=>go(i);return b}));
+  $('t0').textContent=mon(A);$('t1').textContent=mon(Z-1);prep();clock=load('ilc-clock',A);if(!(clock>=A&&clock<Z-DAY*3))clock=A;const ro=new ResizeObserver(size);ro.observe($('stage'));go(-1);document.fonts?.ready.then(()=>size());requestAnimationFrame(n=>{last=n;step(n)});requestAnimationFrame(crawl)
+}).catch(e=>{console.error(e);$('count').textContent='The results did not load';$('sub').textContent='Open this page from a web address, not by double-clicking the file.'});
+size();
 }
 </script></body></html>
