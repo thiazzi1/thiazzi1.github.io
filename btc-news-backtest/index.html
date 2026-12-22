@@ -10,6 +10,8 @@ html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--ink);font:500 clamp(14px,1.05vw,22px)/1.35 "Barlow Semi Condensed",Arial Narrow,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
 b,h1,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700}
 #floor{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+b,h1,q,.big,#stamp{font-optical-sizing:none;font-variation-settings:"opsz" 6}
+#move,#duel .big{font-family:"Barlow Semi Condensed",Arial Narrow,sans-serif;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="floor">
 <style>
@@ -68,7 +70,7 @@ b,h1,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700}
 #duel article{border-top:3px solid var(--line);padding-top:.5em;transition:border-color .2s}
 #duel article.on{border-color:var(--gold)}
 #duel .name{font-size:clamp(17px,1.5vw,32px);overflow-wrap:anywhere;color:var(--ink)}
-#duel .big{font-size:clamp(20px,2vw,44px);line-height:1.15;color:var(--ink)}
+#duel .big{font-weight:600;font-size:clamp(20px,2vw,44px);line-height:1.15;color:var(--ink)}
 @media(max-width:760px){#desk{grid-template-columns:1fr 1fr}#line{grid-column:1/-1;grid-row:1;border:0!important}#desk section{padding:10px 16px}#plate,#wire{left:16px}#when,#pnl{right:16px}#wire,.breaking #wire{width:calc(100% - 32px)}#plate p{display:none}#plate h1{font-size:22px}#wire{top:88px;gap:12px}.breaking #alert{height:68px}#alert b{font-size:38px}#eq{height:84px}#duel .big{font-size:18px}#duel .name{font-size:15px}}
 </style>
 <div id="desk"><section id="pot"><div>£10,000 pot, after fees</div><div class="big" id="cash">£10,000</div>
