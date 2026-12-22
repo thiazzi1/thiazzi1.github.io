@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>In-Law Capital trading floor</title>
-<meta name="claude:search" content="A full-screen, film-style trading floor that replays a real news-trading backtest on ten cryptocurrencies. An all-coins wall shows every pot and the combined total against a calendar clock, and each coin has its own view with price line, news popups, buy and sell stamps and profit after fees. Banknote green and champagne look; ambient wall display or screensaver dashboard.">
+<meta name="claude:search" content="A full-screen, film-style trading floor that replays a real news-trading backtest on several cryptocurrencies. It plays every trade in turn, and an all-coins wall shows every pot and the combined total against a calendar clock, and each coin has its own view with price line, news popups, buy and sell stamps and profit after fees. Banknote green and champagne look; ambient wall display or screensaver dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,7 @@ body:not(.all) .breaking #card q{font-size:clamp(20px,2.6vw,60px)}body:not(.all)
 #glow{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 14vw 1vw #ff2d14}
 .breaking #glow{opacity:.75;animation:siren .75s ease-in-out infinite alternate}
 @keyframes siren{from{opacity:.2}to{opacity:.95}}
+#tap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:var(--gold);color:#14251d;border-radius:4px;padding:0 18px}#tap[hidden]{display:none}
 #pnl{position:absolute;right:2.4vw;bottom:clamp(8px,8vh,90px);text-align:right;text-shadow:0 2px 14px #051811}
 #move{font-size:clamp(34px,5.4vw,122px);line-height:1;font-weight:600}
 .all #move{font:700 clamp(38px,5.6vw,130px)/1 var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 6;color:var(--gold)}
@@ -58,7 +59,7 @@ body:not(.all) .breaking #card q{font-size:clamp(20px,2.6vw,60px)}body:not(.all)
 <div id="when"><div class="big" id="date">Opening</div><span id="count">Loading the trades</span></div>
 <div id="glow"></div><div id="alert"><b>Breaking news</b></div>
 <div id="wire"><div id="card"><div><span id="src"></span><span id="at"></span></div><q id="head"></q></div><div id="stamp">BUY</div></div>
-<div id="pnl"><div id="move"></div><span id="note"></span></div></div>
+<button id="tap">Turn on the music</button><div id="pnl"><div id="move"></div><span id="note"></span></div></div>
 <style>
 #nav{background:var(--deep);border-top:2px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr)}
 #tabs{display:flex;overflow-x:auto;scrollbar-width:none}
@@ -75,10 +76,10 @@ body:not(.all) .breaking #card q{font-size:clamp(20px,2.6vw,60px)}body:not(.all)
 #desk section{padding:1.2vh 2.4vw}
 #desk section+section{border-left:1px solid var(--line)}
 #pot .big{font-size:clamp(28px,3.3vw,76px);line-height:1.05;color:var(--gold)}
-#pot div,#who div,#eqt{color:var(--soft)}
+#pot div,#who div,#eqt{color:var(--soft)}#who div:last-child{border-top:1px solid var(--line);margin-top:.4em;padding-top:.4em}
 strong{color:var(--ink);font-weight:600}
 #eq{width:100%;height:clamp(84px,16vh,220px);display:block}
-#wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line)}
+#wall{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:1px;background:var(--line)}
 #wall button{background:var(--bg);text-align:left;padding:.55em .8em .4em;border-radius:0;transition:background .7s;position:relative}
 #wall button:hover{background:#123c2d}
 #wall button.up{background:#5b5636;transition:none}#wall button.dn{background:#5c2a20;transition:none}
@@ -94,23 +95,24 @@ strong{color:var(--ink);font-weight:600}
 #ctl button{background:var(--bg);border-left:1px solid var(--gold);padding:0 14px}#ctl button:hover{background:#174634}
 @media(max-width:760px){#desk{grid-template-columns:1fr 1fr}#line{grid-column:1/-1;grid-row:1;border:0!important}#desk section{padding:8px 16px}#plate,#wire{left:16px}#when,#pnl{right:16px}#plate p{display:none}
 #wire,.all #wire,body:not(.all) .breaking #wire{width:calc(100% - 32px);top:80px;gap:12px}.breaking #alert{height:62px}#alert b{font-size:36px}#eq{height:84px}#pnl{bottom:44px}#move{font-size:32px}#pnl span{font-size:13px}
-#wall{grid-template-columns:repeat(2,minmax(0,1fr))}#wall canvas{height:26px}#wall small{display:none}#wall button{min-height:0;padding:.3em .7em}#ctl{left:0;right:0}#ctl button{flex:1;padding:0 2px;font-size:14px}#time{padding:0 16px;font-size:13px}}
+#wall{grid-template-columns:repeat(2,minmax(0,1fr))!important}#wall canvas{height:26px}#wall small{display:none}#wall button{min-height:0;padding:.3em .7em}#ctl{left:0;right:0}#ctl button{flex:1;padding:0 2px;font-size:14px}#time{padding:0 16px;font-size:13px}}
 </style>
-<div><div id="desk"><section id="pot"><div id="potT"></div><div class="big" id="cash"></div><div>Without fees: <strong id="free"></strong></div><div>Trades that made money: <strong id="wins"></strong></div><div>Lost to fees: <strong id="burn"></strong></div></section>
+<div><div id="desk"><section id="pot"><div id="potT"></div><div class="big" id="cash"></div><div>Without fees: <strong id="free"></strong></div><div>Trades that made money: <strong id="wins"></strong></div><div>Lost to fees: <strong id="burn"></strong></div><div>All coins together: <strong id="alls"></strong></div></section>
 <section id="line"><div id="eqt"></div><canvas id="eq" role="img" aria-label="Value of this coin's pot by date, with and without fees"></canvas></section>
 <section id="who"></section></div><div id="wall"></div></div>
-<div id="tape"><div id="roll"></div><div id="ctl"><button id="pause">Pause</button><button id="speed">Pace: normal</button><button id="brk">Next breaking</button><button id="tour">Tour off</button><button id="fee">Fees 0.12%</button><button id="sound">Sound off</button><button id="full">Full screen</button></div></div>
+<div id="tape"><div id="roll"></div><div id="ctl"><button id="pause">Pause</button><button id="speed">Pace: normal</button><button id="brk">Next breaking</button><button id="tour">Play all</button><button id="fee">Fees 0.20%</button><button id="sound">Sound off</button><button id="full">Full screen</button></div></div>
 </div>
+<script src="sound.js"></script>
 <script>
 {
-const FIRM='In-Law Capital',START=1000,FEES=[12,22,0],DAY=864e5;      // £1,000 on each coin; fees are per round trip, in hundredths of a percent
+const FIRM='In-Law Capital',START=1000,FEES=[20,82,12,0],DAY=864e5;      // £1,000 on each coin; fees are for buying and selling together, in hundredths of a percent: Revolut X style, Kraken style, futures style, none; each includes 0.02% slippage
 // Whose results appear, and which coins, comes from strategies.json. Every number is worked out from the trade files listed there.
 const $=i=>document.getElementById(i),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ms=s=>Date.parse(s.replace(' ','T')+(s.length>10?'Z':'T00:00Z'));
 const money=v=>(v<0?'−£':'£')+Math.round(Math.abs(v)).toLocaleString('en-GB'),pc=(v,n=2)=>(v>=0?'+':'−')+Math.abs(v).toFixed(n)+'%',num=n=>n.toLocaleString('en-GB');
 const dt=(t,h)=>new Date(t).toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',...(h?{hour:'2-digit',minute:'2-digit'}:{})});
 const nice=v=>{const m=10**Math.floor(Math.log10(v)),q=v/m;return m*(q<=1?1:q<=2?2:q<=5?5:10)};
 const load=(n,f)=>{try{return JSON.parse(localStorage.getItem(n))??f}catch{return f}},save=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
-let ST=[],S,C=[],cur=-1,fi=0,pace=1,paused=false,tour=false,tourT=0,clock=0,A=0,Z=0,last=0;
+let ST=[],S,C=[],cur=-1,fi=0,pace=1,paused=false,reel=false,few=false,endT=0,clock=0,A=0,Z=0,last=0;
 let k=0,t=0,popped=false,done=false,stamped=false,zip=0,zipped=0,bits=[],hold=0,quiet=0,drawn=0;
 const feeTx=()=>FEES[fi]?`after ${(FEES[fi]/100).toFixed(2)}% fees`:'fees switched off';
 const raw=(c,j)=>c.T[j][1]*c.T[j][4][S.before+S.hold]/1e3,net=(c,j)=>raw(c,j)-FEES[fi]/100;
@@ -118,8 +120,8 @@ const raw=(c,j)=>c.T[j][1]*c.T[j][4][S.before+S.hold]/1e3,net=(c,j)=>raw(c,j)-FE
 function prep(){for(const c of C){const n=c.T.length;c.pot=[START];c.free=[START];c.win=[0];c.burn=[0];c.sum=[[0,0]];c.cnt=[[0,0]];
   for(let j=0;j<n;j++){const g=net(c,j),b=c.T[j][1]>0?0:1,s=[...c.sum[j]],q=[...c.cnt[j]];s[b]+=g;q[b]++;c.pot.push(c.pot[j]*(1+g/100));c.free.push(c.free[j]*(1+raw(c,j)/100));c.win.push(c.win[j]+(g>0));c.burn.push(c.burn[j]+c.pot[j]*FEES[fi]/1e4);c.sum.push(s);c.cnt.push(q)}
   c.day=[];c.fday=[];for(let d=A,i=0;d<=Z;d+=DAY){while(i<n&&c.at[i]<=d)i++;c.day.push(c.pot[i]);c.fday.push(c.free[i])}}
-  tot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.day[i],0));ftot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.fday[i],0));top1=Math.max(...C.flatMap(c=>c.day))*1.03}
-let tot=[],ftot=[],top1=START;
+  tot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.day[i],0));ftot=C[0].day.map((_,i)=>C.reduce((m,c)=>m+c.fday[i],0));top1=Math.max(...C.flatMap(c=>c.day));top0=Math.min(...C.flatMap(c=>c.day));const g=Math.max(top1-top0,START*.02)*.1;top1+=g;top0-=g}
+let tot=[],ftot=[],top1=START,top0=0;
 const upTo=(c,x)=>{let a=0,b=c.at.length;while(a<b){const m=a+b>>1;c.at[m]<=x?a=m+1:b=m}return a};      // trades closed by time x
 const sum=f=>C.reduce((m,c)=>m+f(c),0);
 // ---- canvases
@@ -137,9 +139,9 @@ const months=()=>{const o=[];for(let y=new Date(A).getUTCFullYear(),m=0;;m+=3){c
 const mon=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',year:'numeric'});
 function glow(now){R.clearRect(0,0,W,H);for(const l of lamps){R.fillStyle=`rgba(255,226,160,${.35+.35*Math.sin(now/900+l[4]*7)})`;R.fillRect(l[0],l[1],l[2],l[3])}}
 function stroke(x,pts,col,lws){for(const[lw,a]of lws){x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0],p[1]));x.strokeStyle=col+a;x.lineWidth=lw;x.lineJoin='round';x.stroke()}}
-function confetti(){bits=bits.filter(b=>b.y<H+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=b.s;R.save();R.translate(b.x,b.y);R.rotate(b.a);R.scale(1,Math.cos(b.a*1.7));R.fillStyle=b.c;R.fillRect(-11,-5,22,10);R.strokeStyle='#08241b';R.lineWidth=1;R.strokeRect(-8,-3,16,6);R.restore()}}
+function confetti(){bits=bits.filter(b=>b.up?b.y>-30:b.y<H+20);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.a+=b.s;R.save();R.translate(b.x,b.y);R.rotate(b.a);R.scale(1,Math.cos(b.a*1.7));R.fillStyle=b.c;R.fillRect(-11,-5,22,10);R.strokeStyle='#08241b';R.lineWidth=1;R.strokeRect(-8,-3,16,6);R.restore()}}
 // the wall: combined value of all pots against the calendar
-function totalChart(now){glow(now);const fs=Math.max(13,W/105),L=W*.024+fs*4,r=W<700?W-16:W*.8,top=W<700?H*.52:H*.48,bot=H-fs*2.4,hi=START*C.length*1.04,full=tot.concat(ftot),lo=Math.floor(Math.min(...full)/1000)*1000*.98;
+function totalChart(now){glow(now);const fs=Math.max(13,W/105),L=W*.024+fs*4,r=W<700?W-16:W*.8,top=W<700?H*.52:H*.48,bot=H-fs*2.4,full=tot.concat(ftot),a0=Math.min(...full),a1=Math.max(...full),gp=Math.max(a1-a0,START*C.length*.03)*.12,lo=a0-gp,hi=a1+gp;
   const X=d=>L+(r-L)*(d-A)/(Z-A),Y=v=>bot-(bot-top)*(v-lo)/(hi-lo),sp=nice((hi-lo)/3);R.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
   for(let z=Math.ceil(lo/sp)*sp;z<=hi;z+=sp){R.strokeStyle='#f6ead030';R.lineWidth=1;R.beginPath();R.moveTo(L,Y(z));R.lineTo(r,Y(z));R.stroke();lab(R,money(z),L-8,Y(z)+fs*.35,'right')}
   months().forEach((d,i)=>{if(W<700&&i%3)return;lab(R,mon(d),X(d),bot+fs*1.5,i?'center':'left')});
@@ -147,7 +149,7 @@ function totalChart(now){glow(now);const fs=Math.max(13,W/105),L=W*.024+fs*4,r=W
   stroke(R,pf,'#cfe0c8',[[2,'cc']]);R.beginPath();p.forEach((q,i)=>R[i?'lineTo':'moveTo'](q[0],q[1]));R.lineTo(X(clock),bot);R.lineTo(L,bot);const g=R.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#e9cd8d55');g.addColorStop(1,'#e9cd8d00');R.fillStyle=g;R.fill();stroke(R,p,'#e9cd8d',[[14,'1c'],[7,'38'],[3.5,'ff']]);
   const e=X(clock),ya=Y(f),yb=Math.max(Y(v),ya+fs*1.15),al=e>r-fs*7?'right':'left',o=al==='right'?-10:14;if(clock-A>20*DAY){lab(R,'Without fees',e+o,ya-6,al,'#cfe0c8');lab(R,'After fees',e+o,yb+fs*.9,al,'#e9cd8d')}
   R.fillStyle='#e9cd8d';R.beginPath();R.arc(e,Y(v),6+2*Math.sin(now/200),0,7);R.fill();confetti()}
-function tile(c){const[x,w,h]=fit(c.cv),n=Math.floor((clock-A)/DAY),i=upTo(c,clock),X=d=>w*(d-A)/(Z-A),Y=v=>h-2-(h-4)*v/top1,col=c.pot[i]>=START?'#e9cd8d':'#ff5a43';x.strokeStyle='#a9bda966';x.setLineDash([3,4]);x.beginPath();x.moveTo(0,Y(START));x.lineTo(w,Y(START));x.stroke();x.setLineDash([]);
+function tile(c){const[x,w,h]=fit(c.cv),n=Math.floor((clock-A)/DAY),i=upTo(c,clock),X=d=>w*(d-A)/(Z-A),Y=v=>h-2-(h-4)*(v-top0)/(top1-top0),col=c.pot[i]>=START?'#e9cd8d':'#ff5a43';x.strokeStyle='#a9bda966';x.setLineDash([3,4]);x.beginPath();x.moveTo(0,Y(START));x.lineTo(w,Y(START));x.stroke();x.setLineDash([]);
   const p=[];for(let q=0;q<=n;q+=2)p.push([X(A+q*DAY),Y(c.day[q])]);p.push([X(clock),Y(c.pot[i])]);x.beginPath();p.forEach((q,j)=>x[j?'lineTo':'moveTo'](q[0],q[1]));x.lineTo(X(clock),h);x.lineTo(0,h);x.fillStyle=col+'22';x.fill();stroke(x,p,col,[[2.4,'ff']])}
 // one coin: price around the headline
 function frame(q,now){glow(now);const c=C[cur],d=c?.T[k];if(!d)return;const B=S.before,HO=S.hold,P=d[4],end=Math.max(1,Math.min(q,B+HO)),i0=Math.floor(end),v=i0>=B+HO?P[B+HO]:P[i0]+(P[i0+1]-P[i0])*(end-i0);
@@ -161,61 +163,73 @@ function frame(q,now){glow(now);const c=C[cur],d=c?.T[k];if(!d)return;const B=S.
   R.beginPath();p.forEach((a,i)=>R[i?'lineTo':'moveTo'](a[0],a[1]));R.lineTo(X(end),bot);R.lineTo(L,bot);const gr=R.createLinearGradient(0,top,0,bot);gr.addColorStop(0,col+'44');gr.addColorStop(1,col+'00');R.fillStyle=gr;R.fill();stroke(R,p,col,[[16,'1c'],[8,'38'],[3.5,'ff']]);
   if(live){R.strokeStyle='#f6ead099';R.lineWidth=1.5;R.setLineDash([5,6]);R.beginPath();R.moveTo(X(B),top-8);R.lineTo(X(B),bot);R.moveTo(X(B),Y(0));R.lineTo(X(B+HO),Y(0));R.stroke();R.setLineDash([]);if(W>=700)lab(R,`${d[1]>0?'Bought':'Sold'} at $${d[3].toLocaleString('en-GB',{maximumFractionDigits:Math.max(dp,d[3]<10?4:0)})}`,X(B)+10,bot-10,'left');$('move').textContent=pc(g/1e3);$('move').className=g<0?'neg':''}
   R.fillStyle=col;R.beginPath();R.arc(X(end),Y(v),6,0,7);R.fill();R.strokeStyle=col+'88';R.lineWidth=2;R.beginPath();R.arc(X(end),Y(v),13+3*Math.sin(now/120),0,7);R.stroke();confetti()}
-function potChart(){const c=C[cur],[x,w,h]=fit($('eq')),fs=Math.max(13,Math.min(20,w/45)),l=fs*3.6,pw=w-l-fs*4.3,ph=h-fs*1.9,hi=Math.max(...c.day,...c.fday,START)*1.04,n=upTo(c,clock),X=d=>l+pw*(d-A)/(Z-A),Y=v=>4+(ph-4)*(1-v/hi);x.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
-  for(let z=0,sp=nice(hi/3);z<=hi;z+=sp){x.strokeStyle='#2b5a47';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(z));x.lineTo(l+pw,Y(z));x.stroke();x.fillStyle='#d5dcc6';x.textAlign='right';x.fillText(money(z),l-7,Math.max(fs*.8,Y(z)+fs*.35))}
+function potChart(){const c=C[cur],[x,w,h]=fit($('eq')),fs=Math.max(13,Math.min(20,w/45)),l=fs*3.6,pw=w-l-fs*4.3,ph=h-fs*1.9,all=[...c.day,...c.fday,START],mn=Math.min(...all),mx=Math.max(...all),gp=Math.max(mx-mn,START*.02)*.12,lo=mn-gp,hi=mx+gp,n=upTo(c,clock),X=d=>l+pw*(d-A)/(Z-A),Y=v=>4+(ph-4)*(1-(v-lo)/(hi-lo));x.font=`500 ${fs}px "Barlow Semi Condensed",sans-serif`;
+  for(let sp=nice((hi-lo)/3),z=Math.ceil(lo/sp)*sp;z<=hi;z+=sp){x.strokeStyle='#2b5a47';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(z));x.lineTo(l+pw,Y(z));x.stroke();x.fillStyle='#d5dcc6';x.textAlign='right';x.fillText(money(z),l-7,Math.max(fs*.8,Y(z)+fs*.35))}
   const M=months();M.forEach((d,i)=>{if(i%(w<420?4:2))return;x.fillStyle='#d5dcc6';x.textAlign=i?'center':'left';x.fillText(mon(d),X(d),h-fs*.3)});x.textAlign='left';
   const en=[c.free[n],c.pot[n]];[[c.fday,'#a9bda9','No fees'],[c.day,'#e9cd8d','Fees']].forEach(([a,col,tx],j)=>{const p=[];for(let q=0,m=Math.floor((clock-A)/DAY);q<=m;q++)p.push([X(A+q*DAY),Y(a[q])]);p.push([X(clock),Y(en[j])]);stroke(x,p,col,[[j?3:1.8,'ff']]);let y=Y(en[j]);const o=Y(en[1-j]);if(Math.abs(y-o)<fs*1.1)y=Math.max((y+o)/2,fs*1.3)+(j?.58:-.58)*fs;x.fillStyle=col;x.fillText(tx,X(clock)+7,Math.max(fs,y+fs*.35))})}
 // ---- sound, only after a click
-let ac=null,snd=false;function beep(f,l=.12,v=.05,ty='triangle'){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(1e-4,ac.currentTime+l);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+l)}
-const bell=()=>[0,160,320].forEach(m=>setTimeout(()=>{beep(1180,.9,.05);beep(1770,.7,.025)},m)),siren=()=>[0,1,2,3].forEach(i=>setTimeout(()=>beep(i%2?660:880,.28,.09,'sawtooth'),i*300));
-const cheer=()=>{if(!rm)for(let i=0;i<90;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,s:.03+Math.random()*.06,c:i%3?'#e9cd8d':'#8fc7a2'})};
+let ac=null,au=null,snd=0;const sfx=n=>{if(snd&&au&&!paused)au.fx(n)},mood=m=>au?.mood(m);
+// 0 off, 1 music and effects, 2 effects only
+function setSound(v){snd=v;try{if(v&&!ac){ac=new(window.AudioContext||webkitAudioContext)();au=makeSound(ac)}if(v)ac.resume();else ac?.suspend();au?.music(v===1)}catch(e){console.error(e);snd=0}$('sound').textContent=['Sound off','Music and effects','Effects only'][snd];$('tap').hidden=true;if(snd===1)sfx('bell')}
+document.addEventListener('visibilitychange',()=>{if(snd)document.hidden||paused?ac.suspend():ac.resume()});
+const cheer=(n=70)=>{if(!rm)for(let i=0;i<n;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,a:Math.random()*6,s:.03+Math.random()*.06,c:i%3?'#e9cd8d':'#8fc7a2'})};
+// a big loss: the money takes off
+const flee=()=>{if(!rm)for(let i=0;i<120;i++)bits.push({up:1,x:W*(.7+Math.random()*.28),y:H*(.75+Math.random()*.4),vx:-1-Math.random()*5,vy:-3-Math.random()*6,a:Math.random()*6,s:.05+Math.random()*.1,c:i%3?'#e9cd8d':'#ff5a43'})};
 // ---- text around the pictures
-function popup(c,d,stamp){$('wire').className='';void $('wire').offsetWidth;$('wire').className='on';$('head').textContent=d[2];$('src').textContent=(cur<0?c.name+', ':'')+d[5];$('at').textContent=(cur<0?dt(ms(d[0]),1):d[0].slice(11))+' UTC';$('stage').classList.toggle('breaking',!!d[6]);if(stamp)mark(d);else $('stamp').className=''}
+function popup(c,d,stamp){$('wire').className='';void $('wire').offsetWidth;$('wire').className='on';$('head').textContent=d[2];$('src').textContent=(cur<0?c.name+', ':'')+d[5];if(d[7])$('src').textContent+=`. AI verdict: importance ${d[7][0]}/3, surprise ${d[7][1]}/3`;$('at').textContent=(cur<0?dt(ms(d[0]),1):d[0].slice(11))+' UTC';$('stage').classList.toggle('breaking',!!d[6]);if(stamp)mark(d);else $('stamp').className=''}
 function mark(d){const e=$('stamp');e.textContent=d[1]>0?'BUY':'SELL';e.style.color=d[1]>0?'var(--gold)':'var(--red)';e.className='on'}
 const unpop=()=>{$('wire').className='';$('stage').classList.remove('breaking')};
 function tabs(){const v=sum(c=>c.pot[upTo(c,clock)]),T0=START*C.length,b=$('tabs').children;const put=(e,p)=>{const s=e.children[0];s.textContent=pc(p,1);s.className=p<0?'neg':''};put(b[0],100*(v/T0-1));C.forEach((c,i)=>put(b[i+1],100*(c.pot[upTo(c,clock)]/START-1)));$('scrub').value=1000*(clock-A)/(Z-A)}
 function wallText(){let n=0;C.forEach(c=>{const i=upTo(c,clock),e=c.el;n+=i;e.children[0].children[1].textContent=money(c.pot[i]);e.children[0].children[1].className=c.pot[i]<START?'neg':'';e.children[2].textContent=i?`${num(i)} trades. ${c.T[i-1][1]>0?'Buy':'Sell'} ${pc(net(c,i-1))}: ${c.T[i-1][2]}`:'No trades yet'});
   $('date').textContent=dt(clock);$('count').textContent=`${num(n)} of ${num(sum(c=>c.T.length))} trades`;$('move').className='';$('move').textContent=money(sum(c=>c.pot[upTo(c,clock)]));$('note').textContent=`All ${C.length} pots, from ${money(START*C.length)}, ${feeTx()}`}
-function deskText(){const c=C[cur],n=upTo(c,clock),av=b=>c.cnt[n][b]?pc(c.sum[n][b]/c.cnt[n][b],3):'none yet';$('potT').textContent=`${c.name} pot, ${feeTx()}`;$('cash').textContent=money(c.pot[n]);$('free').textContent=money(c.free[n]);$('wins').textContent=n?`${Math.round(100*c.win[n]/n)}% of ${num(n)}`:'none yet';$('burn').textContent=money(c.burn[n]);$('eqt').textContent=`Value of the £${num(START)} on ${c.name}`;
-  const all=n?(c.sum[n][0]+c.sum[n][1])/n:0;$('who').innerHTML='<div></div><div><strong></strong> average per trade</div><div>Buys <strong></strong></div><div>Sells <strong></strong></div><div></div>';const e=$('who').children,s=$('who').querySelectorAll('strong');e[0].textContent=`${S.name}, by ${S.by}`;s[0].textContent=n?pc(all,3):'No';s[0].className=all<0?'neg':'';s[1].textContent=av(0);s[2].textContent=av(1);e[4].textContent=ST.filter(z=>!z.dir).map(z=>`${z.by}: no results in the repo yet`).join('. ')}
+const other=()=>ST.filter(z=>!z.dir).map(z=>z.name?`Not playing here: ${z.by}'s own project, ${z.name}. ${z.note}`:`${z.by}: no results in the repo yet`).join(' ');
+function deskText(){const c=C[cur],n=upTo(c,clock),av=b=>c.cnt[n][b]?pc(c.sum[n][b]/c.cnt[n][b],3):'none yet';$('potT').textContent=`${c.name} pot, ${feeTx()}`;$('cash').textContent=money(c.pot[n]);$('free').textContent=money(c.free[n]);$('wins').textContent=n?`${Math.round(100*c.win[n]/n)}% of ${num(n)}`:'none yet';$('burn').textContent=money(c.burn[n]);const V=sum(q=>q.pot[upTo(q,clock)]);$('alls').textContent=`${money(V)}, from ${money(START*C.length)}`;$('eqt').textContent=`Value of the £${num(START)} on ${c.name}`;
+  const all=n?(c.sum[n][0]+c.sum[n][1])/n:0;$('who').innerHTML='<div></div><div><strong></strong> average per trade</div><div>Buys <strong></strong></div><div>Sells <strong></strong></div><div></div>';const e=$('who').children,s=$('who').querySelectorAll('strong');e[0].textContent=`Now playing: ${S.name}, by ${S.by}`;s[0].textContent=n?pc(all,3):'No';s[0].className=all<0?'neg':'';s[1].textContent=av(0);s[2].textContent=av(1);e[4].textContent=other()}
 function tape(){const a=[],L=[];for(const c of cur<0?C:[C[cur]]){const n=upTo(c,clock);for(let j=Math.max(0,n-(cur<0?3:14));j<n;j++)L.push([c.at[j],`${c.sym} ${c.T[j][0].slice(8,10)}/${c.T[j][0].slice(5,7)} ${c.T[j][1]>0?'BUY':'SELL'} ${pc(net(c,j))}`,net(c,j)<0])}
-  L.sort((p,q)=>p[0]-q[0]).slice(-16).forEach(p=>a.push([p[1],p[2]]));const G=cur<0?C:[C[cur]],v=G.reduce((m,c)=>m+c.pot[upTo(c,clock)],0),f=G.reduce((m,c)=>m+c.burn[upTo(c,clock)],0);a.push([money(v)+' left. The champagne can wait.',0],[money(f)+' in fees. The exchange sends its regards.',0]);
+  L.sort((p,q)=>p[0]-q[0]).slice(-16).forEach(p=>a.push([p[1],p[2]]));const G=cur<0?C:[C[cur]],v=G.reduce((m,c)=>m+c.pot[upTo(c,clock)],0),f=G.reduce((m,c)=>m+c.burn[upTo(c,clock)],0);ST.forEach(z=>{if(z.note)a.push([`${z.by}: ${z.name}. ${z.note}`,0])});a.push([money(v)+' left. The champagne can wait.',0],[money(f)+' in fees. The exchange sends its regards.',0]);
   $('roll').replaceChildren(...[...a,...a].map(([s,d])=>{const e=document.createElement('span');e.textContent=s;if(d)e.className='dn';return e}))}
 // ---- navigation
 function go(i,keep){cur=(i+1+C.length+1)%(C.length+1)-1;document.body.classList.toggle('all',cur<0);unpop();hold=0;zip=zipped=0;[...$('tabs').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===cur+1));const tb=$('tabs').children[cur+1];$('tabs').scrollTo({left:tb.offsetLeft-$('tabs').clientWidth/2+tb.clientWidth/2});
-  $('firm').textContent=cur<0?FIRM:C[cur].name;$('sub').textContent=cur<0?'Ten coins, one strategy. Replaying a real backtest, no real money.'.replace('Ten',C.length===10?'Ten':C.length):`${FIRM}. Replaying a real backtest, no real money.`;$('move').textContent=$('note').textContent='';if(!keep)tourT=0;
+  $('firm').textContent=cur<0?FIRM:C[cur].name;$('sub').textContent=cur<0?`${S.name}, by ${S.by}. Real backtest, no real money.`:`${S.name}, by ${S.by}. Real backtest, no real money.`;$('move').textContent=$('note').textContent='';if(!keep)setReel(false);
   if(cur>=0){k=upTo(C[cur],clock);if(k>=C[cur].T.length){k=0;clock=A}pick()}refresh();requestAnimationFrame(size)}
 function refresh(){tabs();tape();if(cur<0){wallText();C.forEach(tile)}else{deskText();potChart()}}
-function jump(x){clock=Math.max(A,Math.min(Z-1,x));bits=[];unpop();hold=0;if(cur>=0){k=Math.min(upTo(C[cur],clock),C[cur].T.length-1);zip=zipped=0;pick()}refresh();save('ilc-clock',clock)}
+function setReel(v){reel=v;endT=0;$('tour').textContent=v?'Playing all':'Play all'}
+// play every trade from every coin in date order
+function reelNext(){let b=null;C.forEach((c,i)=>{for(let q=0;q<c.T.length;q++){if(c.at[q]<=from||c.seen.has(q))continue;if(!b||c.at[q]<b[0])b=[c.at[q],i,q];break}});
+  if(!b){go(-1,true);clock=Z-1;endT=20;refresh();mood('calm');sfx('bell');return}if(b[1]!==cur){k=b[2];const x=clock;go(b[1],true);clock=x}k=b[2];zip=zipped=0;open()}
+let from=0;
+function startReel(restart){C.forEach(c=>c.seen=new Set);if(restart||clock>=Z-DAY)clock=A;from=clock;setReel(true);reelNext()}
+function jump(x){C.forEach(c=>c.seen=new Set);clock=Math.max(A,Math.min(Z-1,x));bits=[];unpop();hold=0;if(reel){from=clock;refresh();reelNext();return}if(cur>=0){k=Math.min(upTo(C[cur],clock),C[cur].T.length-1);zip=zipped=0;pick()}refresh();save('ilc-clock',clock)}
 // normal pace plays the biggest moves and breaking news in full; every other trade is counted but fast-forwarded
-const star=(c,j)=>pace===0||pace===1&&(c.T[j][6]||Math.abs(raw(c,j))>=c.cut);
+const star=(c,j)=>few||pace===0||pace===1&&(c.T[j][6]||Math.abs(raw(c,j))>=c.cut);
 function pick(){zip=star(C[cur],k)?0:1;if(!zip)open();else{unpop();$('move').textContent='';}}
 function open(){const c=C[cur],d=c.T[k];t=0;popped=done=stamped=false;unpop();$('move').textContent=$('note').textContent='';$('date').textContent=dt(ms(d[0]),1);$('count').textContent=`Trade ${num(k+1)} of ${num(c.T.length)}`+(zipped?`, after ${num(zipped)} smaller ones`:'');zipped=0}
-function next(){const c=C[cur];k++;if(k>=c.T.length){k=0;clock=A;refresh()}pick()}
+function next(){const c=C[cur];if(reel){reelNext();return}k++;if(k>=c.T.length){k=0;clock=A;refresh()}pick()}
 function coinStep(dts,now){const c=C[cur];if(zip){quiet+=dts*(pace===2?55:32);let moved=false;while(quiet>=1&&zip){quiet--;clock=c.at[k];zipped++;moved=true;k++;if(k>=c.T.length){k=0;clock=A;zipped=0}if(star(c,k))zip=0}
     if(moved){$('date').textContent=dt(clock);$('count').textContent=`Fast-forwarding, trade ${num(k+1)} of ${num(c.T.length)}`;$('note').textContent=pace===2?'':'Skipping to the next big one'}
     glow(now);confetti();if(now-drawn>90){drawn=now;deskText();potChart();tabs()}if(!zip){refresh();open()}return}
   t+=dts*(pace===0?1:1.35);const d=c.T[k],lag=d[6]?2:.8,E=2.2+lag,B=S.before,q=t<2.2?(B-1)*t/2.2:t<E?B-1+.98*(t-2.2)/lag:Math.min(B+S.hold,B+S.hold*(t-E)/4);
-  if(t>=2.2&&!popped){popped=true;popup(c,d);d[6]?siren():beep(1700,.08,.05)}
-  if(t>=E&&!stamped){stamped=true;mark(d);$('note').textContent=`Profit or loss, ${feeTx()}`;beep(d[1]>0?520:260,.25,.08)}
+  if(t>=2.2&&!popped){popped=true;popup(c,d);if(d[6]){sfx('breaking');mood('alert')}else sfx('wire')}
+  if(t>=E&&!stamped){stamped=true;mark(d);$('note').textContent=`Profit or loss, ${feeTx()}`;sfx(d[1]>0?'buy':'sell');mood('trade')}
   frame(q,now);
-  if(t>=E+4&&!done){done=true;clock=c.at[k];const g=net(c,k);$('note').textContent=g>0?`Profit ${feeTx()}`:raw(c,k)>0?'Right call, but the fees ate it':'Wrong way. Next!';refresh();if(g>.35){bell();cheer()}else if(g<-.35){beep(90,.6,.12,'sawtooth');$('stage').classList.remove('hit');void $('stage').offsetWidth;$('stage').classList.add('hit')}}
-  if(t>=E+(d[6]?6.6:5.6))next()}
+  if(t>=E+4&&!done){done=true;clock=Math.max(clock,c.at[k]);if(reel)c.seen.add(k);const g=net(c,k);const n=upTo(c,c.at[k]),pay=c.pot[n]-c.pot[n-1],big=Math.abs(g)>=1;$('note').textContent=g>0?`${big?'Champagne! ':''}Up ${money(pay)}, ${feeTx()}`:raw(c,k)>0?'Right call, but the fees ate it':`${big?'Ouch. ':'Wrong way. '}Down ${money(-pay)}`;refresh();mood('calm');
+    if(g>0){sfx(big?'bigwin':'win');cheer(big?220:g>.35?60:0)}else{sfx(big?'bigloss':'loss');if(g<-.35){$('stage').classList.remove('hit');void $('stage').offsetWidth;$('stage').classList.add('hit')}if(big)flee()}}
+  if(t>=E+(Math.abs(net(c,k))>=1?8.6:d[6]?6.6:5.6))next()}
 function wallStep(dts,now){const from=clock;clock+=dts*DAY*[.7,2.2,9][pace]*(hold>0&&$('stage').classList.contains('breaking')?.12:1);if(clock>=Z){clock=Z;hold=Math.max(hold,.01);quiet+=dts;if(quiet>8){quiet=0;clock=A;unpop()}}
   hold-=dts;let best=null;for(const c of C){const a=upTo(c,from),b=upTo(c,clock);if(b>a){const g=net(c,b-1);if(pace<2){c.el.classList.add(g>=0?'up':'dn');setTimeout(()=>c.el.classList.remove('up','dn'),90)}for(let j=a;j<b;j++){const s=(c.T[j][6]?100:0)+Math.abs(raw(c,j));if(!best||s>best[0])best=[s,c,j]}}}
-  if(best&&(best[0]>=100||hold<=0)&&pace<2){const d=best[1].T[best[2]];hold=d[6]?3.2:2;popup(best[1],d,true);if(d[6])siren();else beep(1700,.06,.03)}else if(hold<=-1.5&&$('wire').className)unpop();
+  if(best&&(best[0]>=100||hold<=0)&&pace<2){const d=best[1].T[best[2]];hold=d[6]?3.2:2;popup(best[1],d,true);sfx(d[6]?'breaking':'wire')}else if(hold<=-1.5&&$('wire').className)unpop();
   totalChart(now);if(now-drawn>120){drawn=now;tabs();wallText();C.forEach(tile);if(Math.floor(from/DAY/7)!==Math.floor(clock/DAY/7))tape()}}
-function step(now){requestAnimationFrame(step);const d=Math.min(now-last,100)/1e3;last=now;if(paused)return;cur<0?wallStep(d,now):coinStep(d,now);if(now%4000<20)save('ilc-clock',clock);if(tour){tourT+=d;if(tourT>(cur<0?60:40)&&(cur<0||zip||done)){tourT=0;go(cur+1,true)}}}
+function step(now){requestAnimationFrame(step);const d=Math.min(now-last,100)/1e3;last=now;if(paused)return;cur<0?(reel?totalChart(now):wallStep(d,now)):coinStep(d,now);if(now%4000<20)save('ilc-clock',clock);if(reel&&endT>0){endT-=d;if(endT<=0)startReel(true)}}
 let tx=0,tl=0;function crawl(n){requestAnimationFrame(crawl);const d=Math.min(n-tl,100);tl=n;if(rm||paused)return;const w=$('roll').scrollWidth/2;tx=w?(tx+d*.05)%w:0;$('roll').style.transform=`translateX(${-tx}px)`}
 function size(){city();[R,W,H]=fit($('run'));if(!C.length)return;if(cur<0){totalChart(last);C.forEach(tile)}else{potChart();if(paused&&!zip)frame(S.before+S.hold,last)}}
 // ---- controls
-$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Play':'Pause'};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Play':'Pause';if(snd)paused?ac.suspend():ac.resume()};
 $('speed').onclick=()=>{pace=(pace+1)%3;$('speed').textContent='Pace: '+['slow','normal','fast'][pace];if(cur>=0&&!zip&&pace===2)pick()};
-$('tour').onclick=()=>{tour=!tour;tourT=0;$('tour').textContent=tour?'Tour on':'Tour off'};
-$('fee').onclick=()=>{fi=(fi+1)%3;$('fee').textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';prep();refresh();if(cur>=0&&stamped&&!done&&!zip)$('note').textContent=`Profit or loss, ${feeTx()}`};
+$('tour').onclick=()=>{if(reel)setReel(false);else startReel()};
+$('fee').onclick=()=>{fi=(fi+1)%FEES.length;$('fee').textContent=FEES[fi]?`Fees ${(FEES[fi]/100).toFixed(2)}%`:'Fees off';prep();refresh();if(cur>=0&&stamped&&!done&&!zip)$('note').textContent=`Profit or loss, ${feeTx()}`};
 $('brk').onclick=()=>{const G=cur<0?C:[C[cur]];let b=null;for(const lap of[0,1]){for(const c of G)for(let j=0;j<c.T.length;j++)if(c.T[j][6]&&(lap||c.at[j]>clock+1)&&(!b||c.at[j]<b[1].at[b[2]]))b=[0,c,j];if(b)break}if(!b){$('note').textContent='No breaking news for this coin';return}
-  if(cur<0)jump(b[1].at[b[2]]-DAY*.6);else{clock=b[1].at[b[2]]-1;k=b[2];zipped=0;zip=0;refresh();open()}};
-$('sound').onclick=()=>{snd=!snd;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{snd=false}$('sound').textContent=snd?'Sound on':'Sound off';if(snd)bell()};
+  if(cur<0)jump(b[1].at[b[2]]-DAY*.6);else{setReel(false);clock=b[1].at[b[2]]-1;k=b[2];zipped=0;zip=0;refresh();open()}};
+$('sound').onclick=()=>setSound((snd+1)%3);$('tap').onclick=()=>setSound(1);
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
 $('scrub').oninput=e=>jump(A+(Z-A)*e.target.value/1000);
 addEventListener('keydown',e=>{if(e.target.id==='scrub'||!C.length)return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('pause').click()}});
@@ -226,7 +240,7 @@ get('strategies.json').then(async m=>{ST=m;S=m.find(z=>z.dir);A=ms(S.start);Z=ms
   C=S.coins.map(([sym,name],i)=>{const T0=T[i],c={sym,name,T:T0,at:T0.map(d=>ms(d[0])+(S.hold+1)*6e4)},a=T0.map(d=>Math.abs(d[4][S.before+S.hold]/1e3)).sort((p,q)=>q-p);c.cut=a[Math.min(a.length-1,Math.max(12,Math.round(a.length*.03)))];return c});
   $('tabs').replaceChildren(...['All coins',...C.map(c=>c.sym)].map((x,i)=>{const b=document.createElement('button');b.textContent=x;b.append(document.createElement('span'));b.onclick=()=>go(i-1);return b}));
   $('wall').replaceChildren(...C.map((c,i)=>{const b=document.createElement('button');b.innerHTML='<i><b></b><span></span></i><canvas></canvas><small></small>';b.querySelector('b').textContent=c.name;c.el=b;c.cv=b.querySelector('canvas');b.onclick=()=>go(i);return b}));
-  $('t0').textContent=mon(A);$('t1').textContent=mon(Z-1);prep();clock=load('ilc-clock',A);if(!(clock>=A&&clock<Z-DAY*3))clock=A;const ro=new ResizeObserver(size);ro.observe($('stage'));go(-1);document.fonts?.ready.then(()=>size());requestAnimationFrame(n=>{last=n;step(n)});requestAnimationFrame(crawl)
+  $('wall').style.setProperty('--cols',C.length%4?5:4);$('t0').textContent=mon(A);$('t1').textContent=mon(Z-1);prep();clock=load('ilc-clock',A);if(!(clock>=A&&clock<Z-DAY*3))clock=A;const ro=new ResizeObserver(size);ro.observe($('stage'));go(-1);few=sum(c=>c.T.length)<300;if(few)startReel();document.fonts?.ready.then(()=>size());requestAnimationFrame(n=>{last=n;step(n)});requestAnimationFrame(crawl)
 }).catch(e=>{console.error(e);$('count').textContent='The results did not load';$('sub').textContent='Open this page from a web address, not by double-clicking the file.'});
 size();
 }

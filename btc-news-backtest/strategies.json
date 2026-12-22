@@ -1,5 +1,5 @@
 [
- {"by": "thiazzi1", "name": "News headlines, hold 15 minutes", "dir": "data/thiazzi1", "before": 45, "hold": 15, "start": "2024-01-01", "end": "2025-12-01",
-  "coins": [["BTC","Bitcoin"],["ETH","Ethereum"],["BNB","BNB"],["SOL","Solana"],["XRP","XRP"],["ADA","Cardano"],["DOGE","Dogecoin"],["TRX","Tron"],["BCH","Bitcoin Cash"],["ZEC","Zcash"]]},
- {"by": "Joe", "name": null, "dir": null}
+ {"by": "thiazzi1", "name": "AI-judged breaking news, hold 15 minutes", "dir": "data/ai", "before": 45, "hold": 15, "start": "2024-01-01", "end": "2025-12-01",
+  "coins": [["BTC","Bitcoin"],["ETH","Ethereum"],["BNB","BNB"],["SOL","Solana"],["XRP","XRP"],["ADA","Cardano"],["BCH","Bitcoin Cash"],["ZEC","Zcash"]]},
+ {"by": "Joe", "name": "a small-coin news robot", "note": "First trial: 6 trades on COTI in February 2022, average −0.38% after costs", "source": "README.md in pull request 1", "dir": null}
 ]
