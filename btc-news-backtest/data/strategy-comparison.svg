@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" role="img" aria-labelledby="title desc" style="background:#051b14">
+<title id="title">In-Law Capital · Average return per paper trade</title>
+<desc id="desc">Five backtests compared before costs and after the default 0.20% round-trip fee. Test windows, coins and sample sizes vary. The listings sample assumes news arrives in one second.</desc>
+<rect width="1600" height="900" fill="#051b14"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#f6ead0" style="font-variant-numeric:tabular-nums">
+<text x="60" y="61" fill="#eccd8c" text-anchor="start" font-size="21" letter-spacing="4" font-weight="700">IN-LAW CAPITAL</text>
+<text x="1540" y="61" fill="#aec7b9" text-anchor="end" font-size="18" letter-spacing="2" font-weight="600">PAPER TRADING    /    5 STRATEGIES</text>
+<path d="M60 85 L1540 85" stroke="#688273" stroke-width="1"/>
+<text x="58" y="161" fill="#eccd8c" text-anchor="start" font-size="58" font-family="Georgia, serif">Average return per trade</text>
+<text x="1540" y="139" fill="#aec7b9" text-anchor="end" font-size="21" >Default screen fee</text>
+<text x="1540" y="175" fill="#f6ead0" text-anchor="end" font-size="30" font-weight="600">0.20% round trip</text>
+<text x="60" y="204" fill="#aec7b9" text-anchor="start" font-size="24" >All completed trades, weighted equally within each strategy</text>
+<text x="60" y="270" fill="#aec7b9" text-anchor="start" font-size="18" letter-spacing="2" font-weight="600">STRATEGY</text>
+<text x="575" y="270" fill="#aec7b9" text-anchor="end" font-size="18" letter-spacing="2" font-weight="600">TRADES</text>
+<text x="1325" y="270" fill="#eccd8c" text-anchor="end" font-size="18" letter-spacing="2" font-weight="600">GROSS</text>
+<text x="1540" y="270" fill="#aec7b9" text-anchor="end" font-size="18" letter-spacing="2" font-weight="600">AFTER FEE</text>
+<path d="M60 290 L1540 290" stroke="#285144" stroke-width="1"/>
+<text x="621.0" y="270" fill="#aec7b9" text-anchor="middle" font-size="18" >−0.5%</text>
+<path d="M621.0 290 L621.0 755" stroke="#23483d" stroke-width="1"/>
+<text x="765" y="270" fill="#aec7b9" text-anchor="middle" font-size="18" >0%</text>
+<path d="M765 290 L765 755" stroke="#95ad9f" stroke-width="2"/>
+<text x="909.0" y="270" fill="#aec7b9" text-anchor="middle" font-size="18" >+0.5%</text>
+<path d="M909.0 290 L909.0 755" stroke="#23483d" stroke-width="1"/>
+<text x="1053" y="270" fill="#aec7b9" text-anchor="middle" font-size="18" >+1.0%</text>
+<path d="M1053 290 L1053 755" stroke="#23483d" stroke-width="1"/>
+<text x="1197.0" y="270" fill="#aec7b9" text-anchor="middle" font-size="18" >+1.5%</text>
+<path d="M1197.0 290 L1197.0 755" stroke="#23483d" stroke-width="1"/>
+<text x="60" y="333" fill="#f6ead0" text-anchor="start" font-size="28" font-weight="600">High-impact listings · 1s</text>
+<text x="60" y="362" fill="#aec7b9" text-anchor="start" font-size="20" >Joe   ·   2022–2023   ·   10 min hold</text>
+<text x="575" y="345" fill="#f6ead0" text-anchor="end" font-size="27" >11</text>
+<rect x="765.000" y="317" width="419.668" height="12" fill="#eccd8c"/>
+<rect x="765.000" y="337" width="362.068" height="19" fill="#79e7bb"/>
+<text x="1325" y="344" fill="#eccd8c" text-anchor="end" font-size="25" >+1.4572%</text>
+<text x="1540" y="345" fill="#79e7bb" text-anchor="end" font-size="29" font-weight="600">+1.2572%</text>
+<path d="M60 383 L1540 383" stroke="#285144" stroke-width="1"/>
+<text x="60" y="426" fill="#f6ead0" text-anchor="start" font-size="28" font-weight="600">AI-judged breaking news</text>
+<text x="60" y="455" fill="#aec7b9" text-anchor="start" font-size="20" >thiazzi1   ·   2024–Nov 2025   ·   15 min hold</text>
+<text x="575" y="438" fill="#f6ead0" text-anchor="end" font-size="27" >30</text>
+<rect x="765.000" y="410" width="97.498" height="12" fill="#eccd8c"/>
+<rect x="765.000" y="430" width="39.898" height="19" fill="#79e7bb"/>
+<text x="1325" y="437" fill="#eccd8c" text-anchor="end" font-size="25" >+0.3385%</text>
+<text x="1540" y="438" fill="#79e7bb" text-anchor="end" font-size="29" font-weight="600">+0.1385%</text>
+<path d="M60 476 L1540 476" stroke="#285144" stroke-width="1"/>
+<text x="60" y="519" fill="#f6ead0" text-anchor="start" font-size="28" font-weight="600">Two news sites agree</text>
+<text x="60" y="548" fill="#aec7b9" text-anchor="start" font-size="20" >Joe   ·   2024–Nov 2025   ·   10 min hold</text>
+<text x="575" y="531" fill="#f6ead0" text-anchor="end" font-size="27" >9</text>
+<rect x="765.000" y="503" width="5.312" height="12" fill="#eccd8c"/>
+<rect x="712.712" y="523" width="52.288" height="19" fill="#ff9481"/>
+<text x="1325" y="530" fill="#eccd8c" text-anchor="end" font-size="25" >+0.0184%</text>
+<text x="1540" y="531" fill="#ff9481" text-anchor="end" font-size="29" font-weight="600">−0.1816%</text>
+<path d="M60 569 L1540 569" stroke="#285144" stroke-width="1"/>
+<text x="60" y="612" fill="#f6ead0" text-anchor="start" font-size="28" font-weight="600">One positive story</text>
+<text x="60" y="641" fill="#aec7b9" text-anchor="start" font-size="20" >Joe   ·   2024–Nov 2025   ·   10 min hold</text>
+<text x="575" y="624" fill="#f6ead0" text-anchor="end" font-size="27" >1,947</text>
+<rect x="761.011" y="596" width="3.989" height="12" fill="#eccd8c"/>
+<rect x="703.411" y="616" width="61.589" height="19" fill="#ff9481"/>
+<text x="1325" y="623" fill="#eccd8c" text-anchor="end" font-size="25" >−0.0139%</text>
+<text x="1540" y="624" fill="#ff9481" text-anchor="end" font-size="29" font-weight="600">−0.2139%</text>
+<path d="M60 662 L1540 662" stroke="#285144" stroke-width="1"/>
+<text x="60" y="705" fill="#f6ead0" text-anchor="start" font-size="28" font-weight="600">First-party news</text>
+<text x="60" y="734" fill="#aec7b9" text-anchor="start" font-size="20" >Joe   ·   2023   ·   10 min hold</text>
+<text x="575" y="717" fill="#f6ead0" text-anchor="end" font-size="27" >17</text>
+<rect x="754.903" y="689" width="10.097" height="12" fill="#eccd8c"/>
+<rect x="697.303" y="709" width="67.697" height="19" fill="#ff9481"/>
+<text x="1325" y="716" fill="#eccd8c" text-anchor="end" font-size="25" >−0.0351%</text>
+<text x="1540" y="717" fill="#ff9481" text-anchor="end" font-size="29" font-weight="600">−0.2351%</text>
+<path d="M60 755 L1540 755" stroke="#285144" stroke-width="1"/>
+<text x="60" y="810" fill="#f6ead0" text-anchor="start" font-size="23" >Test windows, coins and sample sizes differ. The 11 listing trades assume one-second news delivery.</text>
+<text x="60" y="852" fill="#aec7b9" text-anchor="start" font-size="22" >The original listings model included spread and slippage. Its average after all costs was +1.0118%.</text>
+</g>
+</svg>
